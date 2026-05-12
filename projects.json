@@ -2,13 +2,13 @@
   {
     "title": "Glove Rejection & Inspection System",
     "status": "ongoing",
-    "description": "Industrial automation pipeline for Hayleys DPL, detecting faults in manufactured gloves using computer vision integrated with a 5-bar linkage robot mechanism.",
+    "description": "Industrial automation pipeline for DPL PLC, detecting faults in manufactured gloves using computer vision integrated with a 5-bar linkage robot mechanism.",
     "points": [
       "Analyzed needs for an industrial glove manufacturing fault detection pipeline",
       "Designed a computer vision pipeline integrated with 5-bar linkage robot",
       "Used STM32H7 as controller — CAN bus for motor control, PWM for pneumatic end effector, active debugging"
     ],
-    "tools": ["Altium Designer", "SolidWorks", "STM32H7", "CAN Bus", "Computer Vision"],
+    "tools": ["Altium Designer", "SolidWorks", "STM32H7"],
     "link": null
   },
   {

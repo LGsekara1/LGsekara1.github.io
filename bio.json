@@ -134,36 +134,5 @@
     { "icon": "🥈", "text": "Merit Award — Sri Lankan Physics Olympiad (SLPHO-2023-C-E-6001)" },
     { "icon": "🎓", "text": "Lalith Athulathmudali Mahapola Higher Education Scholarship — Merit Award in Physical Science" },
     { "icon": "✈️", "text": "\"Nenapahana\" Youth Development & Soft Skills Programme — SriLankan Airlines" }
-  ],
-  "experience": [
-    {
-      "period": "Jan 2026 — Present",
-      "role": "Department Student Representative",
-      "org": "Electronic Club · University of Moratuwa",
-      "points": [
-        "Committee member for the Sri Lankan Robotics Challenge (SLRC) branch",
-        "Co-designed the SLRC 2026 School Edition",
-        "Volunteering in robotics workshops to enhance STEM education among school students"
-      ]
-    },
-    {
-      "period": "Jan 2025 — Present",
-      "role": "Volunteering Member",
-      "org": "Old Royalists' Engineering Professionals' Association (OREPA)",
-      "points": [
-        "Mentoring young engineering aspirants through lectures and interactive programs",
-        "Conducting hands-on sessions on programming and robotics with resource persons"
-      ]
-    },
-    {
-      "period": "Feb 2023 — Feb 2024",
-      "role": "Teaching Assistant & Academic Team Lead",
-      "org": "SASIP Institute",
-      "points": [
-        "Assisted lecturer in delivering physics academic material",
-        "Oversaw database management of academic coursework and exam system",
-        "Led a team of 20 colleagues"
-      ]
-    }
   ]
 }
