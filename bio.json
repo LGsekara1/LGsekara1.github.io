@@ -1,0 +1,169 @@
+{
+  "name": "Lakindu Uthsara Abeywickrama Gunasekara",
+  "shortName": "Lakindu Gunasekara",
+  "initials": "LG",
+  "handle": "LGsekara1",
+  "tagline": "Embedded Systems · Circuit Design · Robotics",
+  "subtitle": "Electronic & Telecom Engineering",
+  "description": "Undergraduate at University of Moratuwa with a 3.88 GPA, building things at the intersection of hardware and software — from RF power detectors to industrial computer vision pipelines.",
+  "about": [
+    "I'm Lakindu Uthsara Abeywickrama Gunasekara, an Electronic and Telecommunication Engineering undergraduate at the University of Moratuwa, Colombo — one of Sri Lanka's most prestigious engineering institutions.",
+    "I thrive at the intersection of hardware and software, designing circuits, programming microcontrollers, and building robotic systems that solve real-world problems. From RF power detectors to industrial glove inspection pipelines, I love seeing ideas become physical, functional things.",
+    "Beyond the lab, I mentor school students in STEM through volunteering with OREPA and the Electronic Club, and I co-designed the Sri Lankan Robotics Challenge 2026 School Edition."
+  ],
+  "interests": [
+    "Electronic Product Design",
+    "Circuit Design",
+    "Embedded Systems",
+    "Robotics",
+    "Machine Learning",
+    "Hardware Architecture"
+  ],
+  "contact": {
+    "email": "lg.sekara123@gmail.com",
+    "phone": "+94 71 250 3256",
+    "location": "Colombo, Sri Lanka",
+    "linkedin": "https://linkedin.com/in/lakindu-gunasekara",
+    "github": "https://github.com/LGsekara1"
+  },
+  "stats": [
+    { "value": "3.88", "label": "GPA / 4.0" },
+    { "value": "6+",   "label": "Projects" },
+    { "value": "3×",   "label": "Dean's List" },
+    { "value": "2024", "label": "Cohort" }
+  ],
+  "skills": [
+    {
+      "icon": "⚡",
+      "title": "EDA & PCB Design",
+      "tags": [
+        { "label": "Altium Designer", "color": "cyan" },
+        { "label": "Keysight ADS",    "color": "cyan" },
+        { "label": "RF Design",       "color": "teal" },
+        { "label": "Impedance Matching", "color": "teal" },
+        { "label": "S-Parameters",    "color": "muted" }
+      ]
+    },
+    {
+      "icon": "🔧",
+      "title": "Embedded Systems",
+      "tags": [
+        { "label": "STM32CubeIDE", "color": "cyan" },
+        { "label": "STM32CubeMX", "color": "cyan" },
+        { "label": "ArduinoIDE",  "color": "teal" },
+        { "label": "ESP32",       "color": "teal" },
+        { "label": "CAN Bus",     "color": "muted" },
+        { "label": "UART",        "color": "muted" },
+        { "label": "PWM",         "color": "muted" }
+      ]
+    },
+    {
+      "icon": "💻",
+      "title": "Programming",
+      "tags": [
+        { "label": "Python",      "color": "cyan" },
+        { "label": "C++",         "color": "cyan" },
+        { "label": "Java",        "color": "teal" },
+        { "label": "MATLAB",      "color": "teal" },
+        { "label": "Git",         "color": "muted" },
+        { "label": "PlatformIO",  "color": "muted" }
+      ]
+    },
+    {
+      "icon": "🌐",
+      "title": "Web Development",
+      "tags": [
+        { "label": "React",       "color": "cyan" },
+        { "label": "Next.js",     "color": "cyan" },
+        { "label": "TailwindCSS", "color": "teal" },
+        { "label": "Flask",       "color": "teal" },
+        { "label": "HTML5 / CSS / JS", "color": "muted" }
+      ]
+    },
+    {
+      "icon": "🤖",
+      "title": "Robotics & Automation",
+      "tags": [
+        { "label": "PID Control",      "color": "cyan" },
+        { "label": "Sensor Fusion",    "color": "cyan" },
+        { "label": "Computer Vision",  "color": "teal" },
+        { "label": "ESP-NOW",          "color": "teal" },
+        { "label": "5-Bar Linkage",    "color": "muted" }
+      ]
+    },
+    {
+      "icon": "🎨",
+      "title": "CAD & Mechanical",
+      "tags": [
+        { "label": "Fusion 360",      "color": "cyan" },
+        { "label": "SolidWorks",      "color": "amber" },
+        { "label": "Enclosure Design","color": "muted" },
+        { "label": "Prototyping",     "color": "muted" }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "period": "2024 — Present",
+      "school": "University of Moratuwa",
+      "degree": "B.Sc. Eng. Hons. in Electronic and Telecommunication Engineering",
+      "details": "Cumulative GPA: 3.88 / 4.00 · Dean's List: Semesters 1, 2 & 3",
+      "badge": "🏆 Dean's List"
+    },
+    {
+      "period": "2020 — 2023",
+      "school": "Royal College, Colombo",
+      "degree": "G.C.E. Advanced Levels — Physical Science Stream",
+      "details": "Combined Maths · Chemistry · Physics · General English · 4A passes · Z-score: 2.5691",
+      "badge": "⭐ Mahapola Merit Scholarship"
+    },
+    {
+      "period": "2009 — 2019",
+      "school": "Royal Institute International School, Nugegoda",
+      "degree": "G.C.E. Ordinary Levels",
+      "details": "9A passes",
+      "badge": null
+    }
+  ],
+  "certifications": [
+    { "icon": "📐", "title": "PCB Design by Altium", "detail": "Dec 2024" },
+    { "icon": "🔢", "title": "Algorithms I — Princeton University", "detail": "Robert Sedgewick & Kevin Wayne · Jan 2026" },
+    { "icon": "⚙️", "title": "Embedded Software and Hardware Architecture", "detail": "University of Colorado Boulder · Feb 2026" }
+  ],
+  "awards": [
+    { "icon": "🥈", "text": "Merit Award — Sri Lankan Physics Olympiad (SLPHO-2023-C-E-6001)" },
+    { "icon": "🎓", "text": "Lalith Athulathmudali Mahapola Higher Education Scholarship — Merit Award in Physical Science" },
+    { "icon": "✈️", "text": "\"Nenapahana\" Youth Development & Soft Skills Programme — SriLankan Airlines" }
+  ],
+  "experience": [
+    {
+      "period": "Jan 2026 — Present",
+      "role": "Department Student Representative",
+      "org": "Electronic Club · University of Moratuwa",
+      "points": [
+        "Committee member for the Sri Lankan Robotics Challenge (SLRC) branch",
+        "Co-designed the SLRC 2026 School Edition",
+        "Volunteering in robotics workshops to enhance STEM education among school students"
+      ]
+    },
+    {
+      "period": "Jan 2025 — Present",
+      "role": "Volunteering Member",
+      "org": "Old Royalists' Engineering Professionals' Association (OREPA)",
+      "points": [
+        "Mentoring young engineering aspirants through lectures and interactive programs",
+        "Conducting hands-on sessions on programming and robotics with resource persons"
+      ]
+    },
+    {
+      "period": "Feb 2023 — Feb 2024",
+      "role": "Teaching Assistant & Academic Team Lead",
+      "org": "SASIP Institute",
+      "points": [
+        "Assisted lecturer in delivering physics academic material",
+        "Oversaw database management of academic coursework and exam system",
+        "Led a team of 20 colleagues"
+      ]
+    }
+  ]
+}

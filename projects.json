@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Glove Rejection & Inspection System",
+    "status": "ongoing",
+    "description": "Industrial automation pipeline for Hayleys DPL, detecting faults in manufactured gloves using computer vision integrated with a 5-bar linkage robot mechanism.",
+    "points": [
+      "Analyzed needs for an industrial glove manufacturing fault detection pipeline",
+      "Designed a computer vision pipeline integrated with 5-bar linkage robot",
+      "Used STM32H7 as controller — CAN bus for motor control, PWM for pneumatic end effector, active debugging"
+    ],
+    "tools": ["Altium Designer", "SolidWorks", "STM32H7", "CAN Bus", "Computer Vision"],
+    "link": null
+  },
+  {
+    "title": "Dual-Band RF Power Detector (433 & 915 MHz)",
+    "status": "complete",
+    "description": "Designed and simulated a dual-band RF power detection system with full PCB layout for EMI reduction and controlled impedance routing.",
+    "points": [
+      "Performed impedance matching and S-parameter analysis using Keysight ADS",
+      "Implemented RF isolation, controlled impedance routing, and EMI reduction techniques in PCB layout"
+    ],
+    "tools": ["Altium Designer", "Keysight ADS", "RF Design", "PCB Layout"],
+    "link": null
+  },
+  {
+    "title": "Omni-Directional Robot (Phase 2)",
+    "status": "ongoing",
+    "description": "Phase 2 improvements to an omni-directional robot platform, focusing on reliable high-bandwidth communication and higher-level perception.",
+    "points": [
+      "Improving communication stack for reliable high-bandwidth control via UART",
+      "Integrating Raspberry Pi 5 for higher-level processing and perception",
+      "Board redesign and system integration"
+    ],
+    "tools": ["UART", "Raspberry Pi 5", "Embedded Comms", "Board Redesign"],
+    "link": null
+  },
+  {
+    "title": "Multi-Purpose Self-Driven Robot",
+    "status": "complete",
+    "description": "A self-driven mobile robot navigating lines, dashed lines, and walls to pick boxes and balls, and shoot balls to a pre-determined position.",
+    "points": [
+      "Co-designed subsystems for line following, wall tracking, object picking, and projectile launching",
+      "Developed power distribution architecture separating motor and microcontroller domains",
+      "Applied PID control techniques and sensor fusion with microcontrollers"
+    ],
+    "tools": ["Arduino (C++)", "PlatformIO", "PID Control", "Sensor Fusion"],
+    "link": null
+  },
+  {
+    "title": "Remote Firework Control System",
+    "status": "poc",
+    "description": "A distributed remote detonation control system for timed fireworks with custom and pre-defined patterns.",
+    "points": [
+      "Designed distributed ignition control using ESP32 with ESP-NOW for peer-to-peer communication",
+      "Led prototyping, hardware validation, enclosure design, and documentation",
+      "Focus on embedded communication, power design, and safety engineering"
+    ],
+    "tools": ["ESP32", "ESP-NOW", "Safety Engineering", "Power Design"],
+    "link": null
+  },
+  {
+    "title": "Department Predictor Web App",
+    "status": "complete",
+    "description": "Self-initiated web application helping first-semester undergraduates predict their department selection using a feedforward neural network trained on three years of data.",
+    "points": [
+      "Built end-to-end: neural network model, Flask API backend, and frontend UI",
+      "Trained feedforward neural network on three years of historical department selection data"
+    ],
+    "tools": ["Python", "Flask", "HTML5 / CSS / JS", "Neural Network"],
+    "link": null
+  }
+]
