@@ -1,212 +1,124 @@
-/* ==========================================
-   Smooth Scroll Animations
-========================================== */
+/* ==============================
+   Element references
+================================ */
 
-const sections = document.querySelectorAll("section");
+const header      = document.querySelector('header');
+const navToggle    = document.getElementById('navToggle');
+const siteNav       = document.getElementById('siteNav');
+const navLinks      = document.querySelectorAll('nav a');
+const sections       = document.querySelectorAll('section[id]');
+const topButton      = document.getElementById('topButton');
 
-const observer = new IntersectionObserver((entries)=>{
+/* ==============================
+   Mobile nav toggle
+================================ */
 
-    entries.forEach(entry=>{
+navToggle.addEventListener('click', () => {
+    const isOpen = siteNav.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+});
 
-        if(entry.isIntersecting){
+// Close the mobile menu after a link is tapped
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        siteNav.classList.remove('open');
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+    });
+});
 
-            entry.target.classList.add("show");
+/* ==============================
+   Scrollspy — highlight the nav
+   link for the section in view
+================================ */
 
+function updateActiveNavLink() {
+
+    // Height of the fixed header, used as the trigger offset
+    const headerHeight = header.offsetHeight;
+
+    // A little extra breathing room below the header
+    const triggerOffset = headerHeight + 40;
+
+    let currentSectionId = sections[0] ? sections[0].id : '';
+
+    sections.forEach(section => {
+
+        const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+
+        if (window.scrollY + triggerOffset >= sectionTop) {
+            currentSectionId = section.id;
         }
 
     });
 
-},{
-    threshold:0.15
-});
+    // Special-case: if the user has scrolled to (or near) the very
+    // bottom of the page, force the last section to be active even
+    // if its content doesn't reach the trigger line.
+    const scrolledToBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 
-sections.forEach(section=>{
-
-    section.classList.add("hidden");
-    observer.observe(section);
-
-});
-
-
-/* ==========================================
-   Animate Skill Bars
-========================================== */
-
-const skills = document.querySelectorAll(".fill");
-
-const skillObserver = new IntersectionObserver((entries)=>{
-
-    entries.forEach(entry=>{
-
-        if(entry.isIntersecting){
-
-            const width = entry.target.classList[1];
-
-            switch(width){
-
-                case "w95":
-                    entry.target.style.width="95%";
-                    break;
-
-                case "w90":
-                    entry.target.style.width="90%";
-                    break;
-
-                case "w88":
-                    entry.target.style.width="88%";
-                    break;
-
-                case "w80":
-                    entry.target.style.width="80%";
-                    break;
-
-                case "w75":
-                    entry.target.style.width="75%";
-                    break;
-            }
-
-        }
-
-    });
-
-});
-
-skills.forEach(skill=>{
-
-    skill.style.width="0";
-    skill.style.transition="1.5s";
-
-    skillObserver.observe(skill);
-
-});
-
-
-/* ==========================================
-   Active Navigation
-========================================== */
-
-const navLinks=document.querySelectorAll("nav a");
-
-window.addEventListener("scroll",()=>{
-
-    let current="";
-
-    sections.forEach(section=>{
-
-        const sectionTop=section.offsetTop-150;
-
-        if(scrollY>=sectionTop){
-
-            current=section.getAttribute("id");
-
-        }
-
-    });
-
-    navLinks.forEach(link=>{
-
-        link.classList.remove("active");
-
-        if(link.getAttribute("href")==="#"+current){
-
-            link.classList.add("active");
-
-        }
-
-    });
-
-});
-
-
-/* ==========================================
-   Navbar Shadow
-========================================== */
-
-const header=document.querySelector("header");
-
-window.addEventListener("scroll",()=>{
-
-    if(window.scrollY>60){
-
-        header.style.boxShadow="0 10px 30px rgba(0,0,0,.15)";
-
+    if (scrolledToBottom && sections.length) {
+        currentSectionId = sections[sections.length - 1].id;
     }
 
-    else{
+    navLinks.forEach(link => {
 
-        header.style.boxShadow="0 5px 20px rgba(0,0,0,.06)";
+        const linkTarget = link.getAttribute('href').replace('#', '');
 
-    }
+        link.classList.toggle('active', linkTarget === currentSectionId);
 
-});
-
-
-/* ==========================================
-   Typing Effect
-========================================== */
-
-const title=document.querySelector(".hero-left h2");
-
-const text="Electronics & Telecommunication Engineer";
-
-let i=0;
-
-title.innerHTML="";
-
-function typeWriter(){
-
-    if(i<text.length){
-
-        title.innerHTML+=text.charAt(i);
-
-        i++;
-
-        setTimeout(typeWriter,45);
-
-    }
+    });
 
 }
 
-window.onload=typeWriter;
+window.addEventListener('scroll', updateActiveNavLink);
+window.addEventListener('resize', updateActiveNavLink);
+window.addEventListener('load', updateActiveNavLink);
 
+/* ==============================
+   Reveal-on-scroll animations
+================================ */
 
-/* ==========================================
-   Back To Top Button
-========================================== */
+const revealTargets = document.querySelectorAll(
+    '.card, .project, .skill-card, .timeline-item, .about-content, .contact'
+);
 
-const btn=document.createElement("button");
+revealTargets.forEach(el => el.classList.add('hidden'));
 
-btn.innerHTML="↑";
+const revealObserver = new IntersectionObserver((entries) => {
 
-btn.id="topButton";
+    entries.forEach(entry => {
 
-document.body.appendChild(btn);
-
-btn.onclick=()=>{
-
-    window.scrollTo({
-
-        top:0,
-        behavior:"smooth"
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            entry.target.classList.remove('hidden');
+            revealObserver.unobserve(entry.target);
+        }
 
     });
 
-};
+}, { threshold: 0.15 });
 
-window.addEventListener("scroll",()=>{
+revealTargets.forEach(el => revealObserver.observe(el));
 
-    if(window.scrollY>500){
+/* ==============================
+   Back-to-top button
+================================ */
 
-        btn.style.opacity=1;
-        btn.style.pointerEvents="all";
+window.addEventListener('scroll', () => {
 
+    if (window.scrollY > 500) {
+        topButton.style.opacity = '1';
+        topButton.style.pointerEvents = 'auto';
+    } else {
+        topButton.style.opacity = '0';
+        topButton.style.pointerEvents = 'none';
     }
 
-    else{
+});
 
-        btn.style.opacity=0;
-        btn.style.pointerEvents="none";
-
-    }
-
+topButton.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 });
