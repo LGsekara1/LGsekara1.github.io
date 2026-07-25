@@ -31,51 +31,67 @@ navLinks.forEach(link => {
 /* ==============================
    Scrollspy — highlight the nav
    link for the section in view
+
+   Uses IntersectionObserver instead of manual
+   scroll-position math: we watch a thin horizontal
+   "trigger line" just below the fixed header, and
+   whichever section is crossing that line is marked
+   active. This is what the browser itself uses to
+   track layout, so it can't drift out of sync the
+   way hand-rolled offset math can.
 ================================ */
 
-function updateActiveNavLink() {
-
-    // Height of the fixed header, used as the trigger offset
-    const headerHeight = header.offsetHeight;
-
-    // A little extra breathing room below the header
-    const triggerOffset = headerHeight + 40;
-
-    let currentSectionId = sections[0] ? sections[0].id : '';
-
-    sections.forEach(section => {
-
-        const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-
-        if (window.scrollY + triggerOffset >= sectionTop) {
-            currentSectionId = section.id;
-        }
-
-    });
-
-    // Special-case: if the user has scrolled to (or near) the very
-    // bottom of the page, force the last section to be active even
-    // if its content doesn't reach the trigger line.
-    const scrolledToBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-
-    if (scrolledToBottom && sections.length) {
-        currentSectionId = sections[sections.length - 1].id;
-    }
+function setActiveLink(sectionId) {
 
     navLinks.forEach(link => {
-
         const linkTarget = link.getAttribute('href').replace('#', '');
+        link.classList.toggle('active', linkTarget === sectionId);
+    });
 
-        link.classList.toggle('active', linkTarget === currentSectionId);
+}
+
+function initScrollSpy() {
+
+    const headerHeight = header.offsetHeight;
+
+    // Trigger line sits just under the header. The bottom margin is
+    // pulled up a lot so the "active zone" stays a thin strip near
+    // the top of the viewport rather than the whole screen — that's
+    // what lets short sections (like Education) get their turn
+    // instead of being swallowed by a taller neighbour.
+    const spyObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                setActiveLink(entry.target.id);
+            }
+        });
+
+    }, {
+        root: null,
+        rootMargin: `-${headerHeight + 10}px 0px -75% 0px`,
+        threshold: 0
+    });
+
+    sections.forEach(section => spyObserver.observe(section));
+
+    // Fallback: once the user reaches the bottom of the page, force
+    // the last section's link active even if that section is too
+    // short to ever cross the trigger line on its own.
+    window.addEventListener('scroll', () => {
+
+        const scrolledToBottom =
+            window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
+        if (scrolledToBottom && sections.length) {
+            setActiveLink(sections[sections.length - 1].id);
+        }
 
     });
 
 }
 
-window.addEventListener('scroll', updateActiveNavLink);
-window.addEventListener('resize', updateActiveNavLink);
-window.addEventListener('load', updateActiveNavLink);
+initScrollSpy();
 
 /* ==============================
    Reveal-on-scroll animations

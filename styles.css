@@ -320,6 +320,62 @@ nav a:hover{
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
+/*--------------------------------------
+Education
+---------------------------------*/
+.education-container {
+    display: flex;
+    justify-content:flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.timeline {
+    flex: 1;
+}
+
+
+.transcript-button {
+    display: flex;
+    justify-content: left;
+    align-items: left;
+}
+
+
+.transcript-button a {
+    background: #2563eb;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+
+.transcript-button a:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+@media (max-width: 768px) {
+
+    .education-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .transcript-button {
+        width: 100%;
+        justify-content: left;
+        margin-top: 20px;
+    }
+
+}
+
+
+
 /* ==============================
  Timeline
 ================================ */
@@ -329,6 +385,7 @@ nav a:hover{
     border-left:4px solid #2563eb;
 
     margin-left:15px;
+    margin-right:5px;
     flex: 1;
     max-width: 500px;       /* Limit width so text wraps */
     word-wrap: break-word;  /* Break long words */
@@ -384,6 +441,10 @@ nav a:hover{
     color:#555;
 
 }
+
+
+
+
 
 .experience-container {
 
@@ -570,8 +631,8 @@ nav a:hover{
 
 /* Shields.io badges */
 .skill-icons img.skill-badge {
-    height:65px;
-    width: 10px;
+    height:55px;
+    width: 120px;
     /* object-fit: contain; */
 }
 
