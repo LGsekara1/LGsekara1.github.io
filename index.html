@@ -8,7 +8,7 @@
 
     <title>Lakindu Gunasekara | Electronics Engineer</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
@@ -71,7 +71,7 @@
     <div class="hero-center">
 
         <!-- Replace with your portrait -->
-        <img src="profile.jpg" alt="Lakindu">
+        <img src="media/profile.jpg" alt="Lakindu">
 
     </div>
 
@@ -91,7 +91,7 @@
 
             <p><strong>GPA : 3.88 / 4.00</strong></p>
 
-            <p>Dean's List (Sem 1,2,3)</p>
+            <p>Dean's List (Sem 1,2,3,4)</p>
 
         </div>
 
@@ -100,8 +100,8 @@
         <div class="card">
 
             <p>📍 Colombo, Sri Lanka</p>
-            <p>⚡ Robotics</p>
             <p>⚡ Embedded Systems</p>
+            <p>⚡ Robotics</p>
             <p>⚡ Hardware Design</p>
 
         </div>
@@ -112,13 +112,23 @@
 
 <section id="about">
 
-<h2>About Me</h2>
+    <h2>About Me</h2>
 
-<p>
+    <div class="about-content">
 
-I am an Electronics and Telecommunication Engineering undergraduate at the University of Moratuwa with a passion for robotics, embedded systems, electronic product development, and hardware architecture. I enjoy designing complete hardware solutions—from PCB design and firmware development to robotic system integration—and applying them to solve real-world engineering challenges.
+        <div class="about-text">
+            <p>
+                I am an Electronics and Telecommunication Engineering undergraduate at the University of Moratuwa with a passion for robotics, embedded systems, electronic product development, and hardware architecture. I enjoy designing complete hardware solutions—from PCB design and firmware development to robotic system integration—and applying them to solve real-world engineering challenges.
+            </p>
+        </div>
 
-</p>
+        <div class="about-image">
+            <img src="media/about.jpeg".jpg" alt="Lakindu Gunasekara">
+        </div>
+
+    </div>
+
+</section>
 
 </section>
 
@@ -134,7 +144,7 @@ I am an Electronics and Telecommunication Engineering undergraduate at the Unive
 
 <p>
 
-B.Sc. Engineering (Hons.)<br>
+B.Sc. Engineering (Hons.) (UG)<br>
 
 Electronic & Telecommunication Engineering<br>
 
@@ -157,6 +167,18 @@ G.C.E Advanced Level
 4A Passes
 
 </p>
+</div>
+
+<div class="timeline-item">
+<h3>Royal Institute International school</h3>
+
+<p>
+G.C.E. Ordinary Level<br>
+9A Passes
+</p>
+
+
+
 
 </div>
 
@@ -168,6 +190,8 @@ G.C.E Advanced Level
 
 <h2>Featured Projects</h2>
 
+
+
 <div class="projects">
 
 <div class="project">
@@ -176,9 +200,11 @@ G.C.E Advanced Level
 
 <p>
 
-STM32H750 controller PCB integrating vision, encoders and power electronics for industrial robotic inspection.
+STM32H750 controller PCB integrating vision, encoders and power electronics for industrial automation .
 
 </p>
+<img src="media/GRIP.jpeg" alt = "GRIP">
+<p> GRIP in action 👉 : <a href="https://youtube.com/shorts/U05_nElvPWY?feature=share"> Pick and place demo</a></p>
 
 </div>
 
@@ -188,10 +214,16 @@ STM32H750 controller PCB integrating vision, encoders and power electronics for 
 
 <p>
 
-Distributed ESP32 ignition system using ESP-NOW with custom PCB and wireless synchronization.
+Distributed ESP32 ignition system using ESP-NOW with custom PCB and wireless synchronization via mobile-app commands.
 
 </p>
-
+<img src="media/Detonators.jpeg" alt = "GRIP">
+<p> 
+    <ol>
+        <li> Testing demo :<a href ="https://youtu.be/GMlfYxE4Hp0"> Testing </a></li>
+        <li> Demonstration : <a href="https://youtube.com/shorts/Fs6Ey9ZyJB4"> Final Demo </a></li>
+    </ol>
+</p>
 </div>
 
 <div class="project">
@@ -203,156 +235,172 @@ Distributed ESP32 ignition system using ESP-NOW with custom PCB and wireless syn
 Dual-band RF detector operating at 433MHz and 915MHz with impedance matching and RF PCB layout.
 
 </p>
+<img src="media/RF_power.jpeg" alt = "GRIP">
+</div>
+
+<div class="project">
+
+<h3>Robotnik - Multipurpose Robot</h3>
+
+<p>
+
+A robot designed for a competition that can follow lines and walls, pick and shoot balls and climb ramps.
+
+</p>
+<img src="media/Robotnik.jpeg" alt = "GRIP">
+
+<p> See Robotnik in action 👉 : <a href = "https://lnkd.in/g5exYetk"> In the move</a> </p>
+
 
 </div>
 
 <div class="project">
 
-<h3>Omni-directional Robot</h3>
+<h3>27 MHz - Transmiter and Receiver</h3>
 
 <p>
 
-Communication stack redesign integrating Raspberry Pi 5 and embedded controllers.
-
+A transmitter and receiver that uses AM at 27MHz using classic analog electronics.
 </p>
+<img src="media/27MHz_TX_RX.png" alt = "WalkieTalki">
+
+<p> Listen to the transmission and reception 👉 : <a href = "https://youtube.com/shorts/jG7yI8hchzo"> Demo </a> </p>
+
 
 </div>
 
+
 </div>
 
-</section>
+
+<h10><i>For detailed info checkout <a href="https://www.linkedin.com/in/lakindu-gunasekara-552a94264/details/projects/">Projects</a></i></h10>
 
 <section id="skills">
 
 <h2>Technical Skills</h2>
 
-<div class="skill">
+<div class="skills-grid">
 
-<span>STM32 Development</span>
+    <div class="skill-card">
+        <h3>⚙️ Embedded Systems & Electronics</h3>
 
-<div class="bar">
+        <div class="skill-icons">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/arduino/arduino-original.svg" alt="Arduino">
+            <img src="https://img.shields.io/badge/STM32-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white" alt="STM32">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png" alt="MATLAB">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="C">
+            <img src="https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32">
+        </div>
+    </div>
 
-<div class="fill w95"></div>
 
-</div>
+    <div class="skill-card">
+        <h3>🔌 Hardware Development</h3>
 
-</div>
+        <div class="skill-icons">
+            <img src="https://img.shields.io/badge/PCB%20Design-008000?style=for-the-badge" alt="PCB Design">
+            <img src="https://img.shields.io/badge/UART-FF6F00?style=for-the-badge" alt="UART">
+            <img src="https://img.shields.io/badge/SPI-6A5ACD?style=for-the-badge" alt="SPI">
+            <img src="https://img.shields.io/badge/I2C-008C95?style=for-the-badge" alt="I2C">
+            <img src="https://img.shields.io/badge/CAN%20Bus-00599C?style=for-the-badge" alt="CAN">
+        </div>
+    </div>
 
-<div class="skill">
 
-<span>Altium Designer</span>
+    <div class="skill-card">
+        <h3>🤖 Robotics & Control</h3>
 
-<div class="bar">
+        <div class="skill-icons">
+            <img src="https://img.shields.io/badge/PID%20Control-2563EB?style=for-the-badge" alt="PID">
+            <img src="https://img.shields.io/badge/ODrive-FF4500?style=for-the-badge" alt="ODrive">
+        </div>
+    </div>
 
-<div class="fill w90"></div>
 
-</div>
+    <div class="skill-card">
+        <h3>🛠️ CAD & Design Tools</h3>
 
-</div>
+        <div class="skill-icons">
+            <img src="https://img.shields.io/badge/Altium%20Designer-A5915F?style=for-the-badge&logo=altiumdesigner&logoColor=white" alt="Altium">
+            <img src="https://img.shields.io/badge/Fusion%20360-F37021?style=for-the-badge&logo=autodesk&logoColor=white" alt="Fusion 360">
+            <img src="https://img.shields.io/badge/LTSpice-990000?style=for-the-badge" alt="LTSpice">
+        </div>
+    </div>
 
-<div class="skill">
 
-<span>Python</span>
+    <div class="skill-card">
+        <h3>💻 Software Development</h3>
 
-<div class="bar">
-
-<div class="fill w90"></div>
-
-</div>
-
-</div>
-
-<div class="skill">
-
-<span>C/C++</span>
-
-<div class="bar">
-
-<div class="fill w88"></div>
-
-</div>
-
-</div>
-
-<div class="skill">
-
-<span>MATLAB</span>
-
-<div class="bar">
-
-<div class="fill w80"></div>
-
-</div>
-
-</div>
-
-<div class="skill">
-
-<span>Fusion 360</span>
-
-<div class="bar">
-
-<div class="fill w75"></div>
-
-</div>
+        <div class="skill-icons">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="Git">
+        </div>
+    </div>
 
 </div>
 
 </section>
 
+
+
 <section id="experience">
 
 <h2>Experience</h2>
 
-<div class="timeline">
+<div class="experience-container">
 
-<div class="timeline-item">
+    <div class="timeline">
 
-<h3>Electronic Club - University of Moratuwa</h3>
+        <div class="timeline-item">
+            <h3>ENTC - University of Moratuwa</h3>
+            <p>
+                Department Student Representative
+            </p>
+        </div>
 
-<p>
 
-Department Student Representative
+        <div class="timeline-item">
+            <h3>Technical Lead (Electronics) - Robonics</h3>
+            <p>
+                Leads electronic designs in a startup, oriented in innovation and automation in mechatronic workflows.
+            </p>
+        </div>
 
-</p>
 
-</div>
+        <div class="timeline-item">
+            <h3>Electronic Club - Sri Lankan Robotics Challenge</h3>
+            <p>
+                Committee Member - Co-designed school task for SLRC 2026.
+            </p>
+        </div>
 
-<div class="timeline-item">
 
-<h3>Sri Lankan Robotics Challenge</h3>
+        <div class="timeline-item">
+            <h3>OREPA</h3>
+            <p>
+                Engineering Mentor.
+            </p>
+        </div>
 
-<p>
 
-Committee Member
+        <div class="timeline-item">
+            <h3>SASIP Institute</h3>
+            <p>
+                Teaching Assistant for Physics.
+            </p>
+        </div>
 
-</p>
+    </div>
 
-</div>
 
-<div class="timeline-item">
+    <div class="experience-image">
 
-<h3>OREPA</h3>
+        <img src="media//Experience.jpeg" alt="Experience">
 
-<p>
-
-Engineering Mentor
-
-</p>
-
-</div>
-
-<div class="timeline-item">
-
-<h3>SASIP Institute</h3>
-
-<p>
-
-Teaching Assistant
-
-</p>
-
-</div>
+    </div>
 
 </div>
 
@@ -366,22 +414,17 @@ Teaching Assistant
 
 <p>
 
-📧 lg.sekara123@gmail.com
+📧Email : lg.sekara123@gmail.com
 
 </p>
 
-<p>
-
-📍 Colombo, Sri Lanka
-
-</p>
 
 <p>
 
 GitHub:
 <a href="https://github.com/LGsekara1">
 
-github.com/LGsekara1
+LGsekara1
 
 </a>
 
@@ -390,10 +433,8 @@ github.com/LGsekara1
 <p>
 
 LinkedIn:
-<a href="#">
-
-Add your LinkedIn URL
-
+<a href="https://www.linkedin.com/in/lakindu-gunasekara-552a94264/">
+Lakindu Gunasekara
 </a>
 
 </p>
