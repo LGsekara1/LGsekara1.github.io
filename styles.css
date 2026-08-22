@@ -248,7 +248,7 @@ nav a:hover{
 
 .hero-center img{
 
-    width:100%;
+    width:300px;
     max-width:340px;
     height:auto;
 
@@ -265,7 +265,8 @@ nav a:hover{
 
     display:flex;
     flex-direction:column;
-    gap:25px;
+    gap:15px;
+    width:200px;    
 
 }
 
@@ -303,12 +304,14 @@ nav a:hover{
 .about-text {
     flex: 0.8;
     min-width: 55%;
+    align-self: left;
 }
 
 .about-image {
     flex: 1.2;
     display: flex;
     justify-content: center;
+    align-self: right;
 }
 
 .about-image img {
@@ -1051,4 +1054,198 @@ nav a.active{
 
     }
 
+}
+
+/* Project page styles */
+
+/* ==============================
+   Project Detail & Carousel Pages
+================================ */
+
+.logo-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.project-detail-section {
+    padding-top: 130px;
+}
+
+.breadcrumb-container {
+    margin-bottom: 20px;
+}
+
+.breadcrumb-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ==============================
+   Project Overview Layout Fixes
+================================ */
+
+.project-overview {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    margin-bottom: 50px;
+    width: 100%;
+}
+
+.project-overview .about-text {
+    flex: 1;
+    min-width: 0; /* Prevents flex children from overflowing horizontally */
+}
+
+.project-overview .about-image {
+    flex: 0 0 500px; /* Fixed flex basis to match original portrait sizing */
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* ==============================
+   Carousel Precision Fixes
+================================ */
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 500px;
+    overflow: hidden; /* Clips non-active slides cleanly */
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.carousel-slide {
+    display: flex;
+    width: 500px;
+    height: 500px;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.carousel-slide img {
+    min-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Responsive adjustment for Mobile */
+@media (max-width: 900px) {
+    .project-overview {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .project-overview .about-image {
+        flex: none;
+        width: 100%;
+    }
+
+    .carousel-container {
+        height: 280px;
+    }
+}
+
+/* Contribution Highlight Card */
+.contribution-card {
+    background: #eff6ff;
+    border-left: 6px solid #2563eb;
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+}
+
+.contribution-card h3 {
+    color: #2563eb;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contribution-card ul {
+    padding-left: 20px;
+    color: #334155;
+}
+
+.contribution-card li {
+    margin-bottom: 8px;
+}
+
+/* Utility layout helpers */
+.section-subtitle {
+    color: #0f172a;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+.grid-margin {
+    margin-bottom: 50px;
+}
+
+.card-description {
+    color: #555;
+}
+
+.video-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.card-reset {
+    margin-bottom: 0;
+}
+
+.video-caption {
+    margin-bottom: 15px;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* GitHub Icon Link */
+.github-icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #0f172a;
+    transition: color 0.3s ease, transform 0.3s ease;
+    margin-top: 20px;
+    text-decoration: none;
+}
+
+.github-icon-link:hover {
+    color: #2563eb;
+    transform: translateY(-3px);
+}
+
+/* Project Card Details Button */
+.project-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 22px;
+    font-size: 0.9rem;
+    font-weight: 500;
 }

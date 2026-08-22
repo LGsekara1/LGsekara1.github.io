@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remote Firework Control System | Lakindu Gunasekara</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <a href="index.html" class="logo-link">LG</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav id="siteNav">
+        <a href="index.html#about">About</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#projects" class="active">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="project-detail-section">
+    <!-- Breadcrumb Link -->
+    <p class="breadcrumb-container">
+        <a href="index.html#projects" class="breadcrumb-link">← Back to Projects</a>
+    </p>
+
+    <h2>Remote Firework Control System</h2>
+
+    <!-- Overview & Auto Carousel -->
+    <div class="about-content project-overview">
+        <div class="about-text">
+            <p>
+                A low-latency, wireless distributed ignition platform engineered for safe and synchronized pyrotechnic displays. Built around ESP32 microcontrollers utilizing the high-speed ESP-NOW peer-to-peer protocol, this system enables reliable remote triggering without relying on traditional Wi-Fi network infrastructure.
+            </p>
+            <div class="project-action-buttons">
+                <a href="https://github.com/LGsekara1/EDP_Firework_Control_Panel.git" 
+                target="_blank" 
+                class="github-icon-link" 
+                aria-label="GitHub Repository">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+</div>
+        </div>
+
+        <!-- Carousel wrapped inside about-image container for exact original layout alignment -->
+        <div class="about-image">
+            <div class="carousel-container">
+                <div class="carousel-slide" id="carouselSlide">
+                    <img src="media/Firework detonator/Controller_PCB.png" alt="Controller PCB">
+                    <img src="media/Firework detonator/Controlller_exploded_view.png" alt="3d view">
+                    <img src="media/Firework detonator/Igniter_Top_view.png" alt="Igniter">
+                    <img src="media/Firework detonator/System_archi.png" alt="System architecture">
+                    
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Highlighted Individual Contribution Card -->
+    <div class="contribution-card">
+        <h3>🎯 Individual Contribution & Key Role</h3>
+        <ul>
+            <li><strong>Team lead:</strong> Lead the team from designing phase to client demosntration and guided the team through a number of prototype iterations.</li>
+            <li><strong>Protocol Implementation:</strong> Co-implemented and tested the protocols for communication with ESP-NOW.</li>
+            <li><strong>Structural design:</strong> Designed the enclosure for igniters with Fusion 360 considering the design contraints and electronic assembly.</li>
+        </ul>
+    </div>
+
+    <!-- Technical Specs -->
+    <h3 class="section-subtitle">Technical Specifications</h3>
+    <div class="skills-grid grid-margin">
+        <div class="skill-card">
+            <h3>⚡ Core Architecture</h3>
+            <p class="card-description">
+                Distributed ESP32-based node design utilizing <strong>ESP-NOW</strong> for low-latency direct wireless communication, removing Wi-Fi router dependencies.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>🔌 Hardware & Ignition</h3>
+            <p class="card-description">
+                Custom PCB integrating high-current MOSFET switching networks, relay-control, and multi-stage safety interlocks.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>📱 Control Interface</h3>
+            <p class="card-description">
+                Controller UI designed for channel sequencing, manual override, battery telemetry, and real-time continuity checking.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>🛡️ Safety Mechanisms</h3>
+            <p class="card-description">
+                Hardware key switches, software handshake confirmations, dual-button arming sequences, and emergency triggers.
+            </p>
+        </div>
+    </div>
+
+    <!-- Embedded Video Demos -->
+    <h3 class="section-subtitle">Demonstrations & Testing</h3>
+    <div class="projects video-grid">
+        
+        <div class="project card-reset">
+            <h3>System Testing Demo</h3>
+            <p class="video-caption">Laboratory testing and signal latency verification under simulated conditions.</p>
+            <div class="video-container">
+                <iframe 
+                    src="https://youtu.be/GMlfYxE4Hp0" 
+                    title="Testing Demo" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <div class="project card-reset">
+            <h3>Final Field Demonstration</h3>
+            <p class="video-caption">Live wireless ignition test demonstrating channel synchronization.</p>
+            <div class="video-container">
+                <iframe 
+                    src="https://youtube.com/shorts/Fs6Ey9ZyJB4?feature=share" 
+                    title="Final Demo" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Lakindu Gunasekara</p>
+</footer>
+
+<button id="topButton" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>

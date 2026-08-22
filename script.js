@@ -138,3 +138,47 @@ window.addEventListener('scroll', () => {
 topButton.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+
+// Project-page 
+
+/* ==============================
+   Image Carousel Functionality
+================================ */
+
+function initCarousel() {
+    const slide = document.getElementById('carouselSlide');
+    const dotsContainer = document.getElementById('carouselDots');
+
+    // Exit early if carousel isn't present on the current page
+    if (!slide || !dotsContainer) return;
+
+    const images = slide.querySelectorAll('img');
+    let currentIndex = 0;
+
+    // Build dynamic navigation dots
+    images.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (index === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll('.dot');
+
+    function goToSlide(index) {
+        currentIndex = index;
+        slide.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentIndex);
+        });
+    }
+
+    // Auto rotate every 1 second
+    setInterval(() => {
+        currentIndex = (currentIndex + 1) % images.length;
+        goToSlide(currentIndex);
+    }, 1500);
+}
+
+initCarousel();
