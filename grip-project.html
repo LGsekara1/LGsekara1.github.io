@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Glove Inspection Robot (GRIP) | Lakindu Gunasekara</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <a href="index.html" class="logo-link">LG</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav id="siteNav">
+        <a href="index.html#about">About</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#projects" class="active">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="project-detail-section">
+    <!-- Breadcrumb Link -->
+    <p class="breadcrumb-container">
+        <a href="index.html#projects" class="breadcrumb-link">← Back to Projects</a>
+    </p>
+
+    <h2>Glove Rejection and Inspection Process (GRIP)</h2>
+
+    <!-- Overview & Auto Carousel -->
+    <div class="about-content project-overview">
+        <div class="about-text">
+            <p>
+                GRIP is an automated industrial inspection and pick-and-place robotic platform built around a high-speed five-bar parallel SCARA manipulator. Designed for high-throughput production lines, the system combines machine vision, high-speed conveyor timing, multi-axis motion control, and pneumatic end-effector manipulation to inspect, categorize, and reject defective industrial gloves in real time.
+            </p>
+            <div class="project-action-buttons">
+                <a href="https://github.com/LGsekara1/Glove_Rejection_and_Inspection_Process_-GRIP-.git" 
+                   target="_blank" 
+                   class="github-icon-link" 
+                   aria-label="GitHub Repository">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Carousel wrapped inside about-image container -->
+        <div class="about-image">
+            <div class="carousel-container">
+                <div class="carousel-slide" id="carouselSlide">
+                    <img src="media/GRIP/block_diagram.png" alt="block_diagram">
+                    <img src="media/GRIP/main_controller_PCB_3d.png" alt="controller PCB">
+                    <img src="media/GRIP/system.jpeg" alt="system">
+                    <img src="media/GRIP/display.jpeg" alt="display">
+                    <img src="media/GRIP/conveyor.jpeg" alt="conveyor">
+                    <img src="media/GRIP/onsite.jpeg" alt="onsite">
+                    
+
+                    
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Roadmap & Status Card -->
+    <div class="roadmap-card">
+        <h3>🗺️ Development Roadmap & Status</h3>
+        <div class="roadmap-grid">
+            <div class="roadmap-row">
+                <span class="phase-title">Phase 1 : Prototype for robotic actuation</span>
+                <span class="status-badge status-completed">Completed</span>
+            </div>
+            <div class="roadmap-row">
+                <span class="phase-title">Phase 2 : Prototype CV pipeline</span>
+                <span class="status-badge status-progress">In progress</span>
+            </div>
+            <div class="roadmap-row">
+                <span class="phase-title">Phase 3 : Proof of Concept implementation</span>
+                <span class="status-badge status-todo">To Do</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Highlighted Multidisciplinary Intersection Card -->
+    <div class="contribution-card" style="background: #f0fdf4; border-left-color: #16a34a; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.08);">
+        <h3 style="color: #16a34a;">⚡ Multidisciplinary Engineering Integration</h3>
+        <p style="color: #334155; font-size: 0.95rem; margin-bottom: 10px;">
+            The GRIP platform operates at the direct convergence of 5 critical engineering domains:
+        </p>
+        <ul style="color: #334155;">
+            <li><strong>Mechanical Engineering:</strong> Precision closed-chain five-bar parallel kinematics, bearing mounts, and lightweight aluminum linkage arms.</li>
+            <li><strong>Electronic Engineering:</strong> Custom high-performance STM32H7 controller board, SPI absolute encoder interface PCBs, power distribution, and differential signaling.</li>
+            <li><strong>Pneumatic Systems:</strong> High-speed solenoid-driven vacuum and actuation end-effectors for reliable glove grasping.</li>
+            <li><strong>Robotics & Control:</strong> Real-time numerical IK/FK resolution, cascaded ODrive servo loop tuning, trapezoidal motion profiling, and singularity derating.</li>
+            <li><strong>Computer Vision:</strong> Automated defect classification and camera-to-robot coordinate frame transformation for dynamic conveyor tracking.</li>
+        </ul>
+    </div>
+
+    <!-- Highlighted Individual Contribution Card -->
+    <div class="contribution-card">
+        <h3>🎯 Individual Contribution & Key Role</h3>
+        <ul>
+            <li><strong>Team Lead:</strong> Directed multidisciplinary engineering tasks, managed deployment deadlines, and coordinated hardware-software integration milestones.</li>
+            <li><strong>Controller PCB Design:</strong> Designed the high-density STM32H7 supervisory controller PCB featuring dedicated communication interfaces, power regulation, and signal isolation.</li>
+            <li><strong>Encoder PCB Design:</strong> Custom-designed absolute SPI encoder breakout and interface PCBs for precise joint-angle feedback.</li>
+            <li><strong>Assembly & On-Site Deployment:</strong> Assembled the physical robot, integrated industrial wiring harnesses, and executed on-site commissioning and live production testing.</li>
+        </ul>
+    </div>
+
+    <!-- Technical Specs -->
+    <h3 class="section-subtitle">Technical Specifications</h3>
+    <div class="skills-grid grid-margin">
+        <div class="skill-card">
+            <h3>🦾 Parallel SCARA Kinematics</h3>
+            <p class="card-description">
+                Closed-chain 5-bar linkage architecture optimized for high-speed Cartesian positioning, inverse kinematics (IK) trajectory generation, and singularity avoidance.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>⚙️ Controller & Electronics</h3>
+            <p class="card-description">
+                Custom STM32H7 supervisory controller integrated with ODrive v3.6 dual-axis brushless motor drivers and high-resolution absolute SPI encoders over dedicated chip-select lines.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>💻 Commissioning Dashboard</h3>
+            <p class="card-description">
+                PySide6 / PyQtGraph desktop GUI supporting 60 Hz real-time telemetry, trajectory synchronization, step-response PID tuning, software zero-referencing, and continuous error diagnostics.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>🛡️ Motion & Safety Stack</h3>
+            <p class="card-description">
+                Hardware deadman timers, ODrive software watchdog supervision, direction-preserving joint velocity clamps, and multi-stage fault recovery paths.
+            </p>
+        </div>
+    </div>
+
+    <!-- Embedded Video Demo -->
+    <h3 class="section-subtitle">Demonstrations & Testing</h3>
+    <div class="projects video-grid">
+        <div class="project card-reset">
+            <h3>Pick and Place Demo</h3>
+            <p class="video-caption">Live demonstration showing rapid Cartesian pick-and-place tracking and execution in action.</p>
+            <div class="video-container">
+                <iframe 
+                    src="https://www.youtube-nocookie.com/embed/U05_nElvPWY?origin=http%3A%2F%2Flocalhost%3A8000" 
+                    title="Pick and Place Demo" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Lakindu Gunasekara</p>
+</footer>
+
+<button id="topButton" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>

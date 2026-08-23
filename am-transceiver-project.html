@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>27 MHz AM Transmitter & Receiver | Lakindu Gunasekara</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <a href="index.html" class="logo-link">LG</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav id="siteNav">
+        <a href="index.html#about">About</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#projects" class="active">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="project-detail-section">
+    <!-- Breadcrumb Link -->
+    <p class="breadcrumb-container">
+        <a href="index.html#projects" class="breadcrumb-link">← Back to Projects</a>
+    </p>
+
+    <h2>27 MHz AM Transmitter & Receiver</h2>
+
+    <!-- Overview & Auto Carousel -->
+    <div class="about-content project-overview">
+        <div class="about-text">
+            <p>
+                A complete short-range discrete analog wireless transceiver system operating at a 27 MHz carrier frequency. Built entirely using discrete components on breadboard circuitry, the system features a low-level collector-modulated transmitter paired with a tuned LC front-end receiver using point-contact envelope detection to transmit and recover real-time voice and audio baseband signals.
+            </p>
+            <div class="project-action-buttons">
+                <a href="https://github.com/LGsekara1/27MHz-Transmitter-Receiver.git" 
+                   target="_blank" 
+                   class="github-icon-link" 
+                   aria-label="GitHub Repository">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Carousel wrapped inside about-image container -->
+        <div class="about-image">
+            <div class="carousel-container">
+                <div class="carousel-slide" id="carouselSlide">
+                    <img src="media/am transceiver/RX_block.png" alt="RX block diagram">
+                    <img src="media/am transceiver/test_out.jpeg" alt="output">
+                    <img src="media/am transceiver/TX_block.png" alt="TX block diagram">
+                   
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Highlighted Individual Contribution Card -->
+    <div class="contribution-card">
+        <h3>🎯 Individual Contribution & Key Role</h3>
+        <ul>
+            <li><strong>Designed the Receiver:</strong> Engineered the complete receiver chain featuring a high-Q parallel LC tuned front-end stage, a 2N3904 discrete RF preamplifier, a low forward-voltage Germanium diode (1N34A) envelope detector, and an active 4th-order Sallen-Key low-pass filter with NE5532 op-amps.</li>
+            <li><strong>System Assembly & Debugging:</strong> Managed discrete breadboard assembly, tuned resonant tank values to counteract parasitic row capacitances, and performed live testing and signal tracing.</li>
+        </ul>
+    </div>
+
+    <!-- Technical Specs -->
+    <h3 class="section-subtitle">Technical Specifications</h3>
+    <div class="skills-grid grid-margin">
+        <div class="skill-card">
+            <h3>📡 Receiver RF Front-End</h3>
+            <p class="card-description">
+                Features a parallel LC resonant tank with a custom air-core inductor tuned to <strong>27 MHz</strong>, driving a 2N3904 low-noise RF preamplifier stage.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>📻 Demodulation & Detection</h3>
+            <p class="card-description">
+                Uses a <strong>1N34A Germanium point-contact diode</strong> (Vf = 0.2 v) for high sensitivity and low parasitic junction capacitance to rectify sub-GHz RF envelopes.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>🔊 Audio Filtering & Output</h3>
+            <p class="card-description">
+                Includes a 4th-order Sallen-Key low-pass filter using <strong>NE5532 low-noise op-amps</strong>, driving a discrete Class-AB BD139/BD140 push-pull output stage into an 8Ω speaker.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>⚡ Transmit & Modulation Stage</h3>
+            <p class="card-description">
+                Employs a 27 MHz Colpitts crystal oscillator, low-level transformer-coupled collector modulation, and a single-ended Class-AB IRF510N RF power stage with a low-pass π-matching network.
+            </p>
+        </div>
+    </div>
+
+    <!-- Embedded Video Demo -->
+    <h3 class="section-subtitle">Demonstrations & Testing</h3>
+    <div class="projects video-grid">
+        <div class="project card-reset">
+            <h3>Final Demo</h3>
+            <p class="video-caption">Demonstration showing wireless 27 MHz AM transmission, envelope recovery, and speaker playback.</p>
+            <div class="video-container">
+                <iframe 
+                    src="https://www.youtube-nocookie.com/embed/jG7yI8hchzo?origin=http%3A%2F%2Flocalhost%3A8000" 
+                    title="Final Demo" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Lakindu Gunasekara</p>
+</footer>
+
+<button id="topButton" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
