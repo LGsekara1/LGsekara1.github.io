@@ -166,13 +166,28 @@ function initCarousel() {
 
     const dots = dotsContainer.querySelectorAll('.dot');
 
+    function updateCarouselHeight() {
+        const activeImage = images[currentIndex];
+        if (activeImage && activeImage.complete && activeImage.naturalWidth) {
+            slide.parentElement.style.height = `${Math.min(
+                activeImage.offsetHeight,
+                400
+            )}px`;
+        }
+    }
+
     function goToSlide(index) {
         currentIndex = index;
         slide.style.transform = `translateX(-${currentIndex * 100}%)`;
+        updateCarouselHeight();
         dots.forEach((dot, i) => {
             dot.classList.toggle('active', i === currentIndex);
         });
     }
+
+    images.forEach(image => image.addEventListener('load', updateCarouselHeight));
+    window.addEventListener('resize', updateCarouselHeight);
+    updateCarouselHeight();
 
     // Auto rotate every 1 second
     setInterval(() => {
