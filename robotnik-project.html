@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotnik - Multipurpose Robot | Lakindu Gunasekara</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <a href="index.html" class="logo-link">LG</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav id="siteNav">
+        <a href="index.html#about">About</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#projects" class="active">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="project-detail-section">
+    <!-- Breadcrumb Link -->
+    <p class="breadcrumb-container">
+        <a href="index.html#projects" class="breadcrumb-link">← Back to Projects</a>
+    </p>
+
+    <h2>Robotnik - Multipurpose Competition Robot</h2>
+
+    <!-- Overview & Auto Carousel -->
+    <div class="about-content project-overview">
+        <div class="about-text">
+            <p>
+                An autonomous and multi-functional robotics platform built for competitive tasks requiring real-time adaptability. Designed to navigate complex arenas using line and wall-following algorithms, pick and shoot targets accurately, and climb inclined ramps through synchronized motor control and robust sensor integration.
+            </p>
+            <div class="project-action-buttons">
+                <a href="https://github.com/LGsekara1/Robotnik.git" 
+                   target="_blank" 
+                   class="github-icon-link" 
+                   aria-label="GitHub Repository">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Carousel wrapped inside about-image container for exact layout alignment -->
+        <div class="about-image">
+            <div class="carousel-container">
+                <div class="carousel-slide" id="carouselSlide">
+                    <img src="media/robotnik/box_arm.jpeg" alt="Box picking arm">
+                    <img src="media/robotnik/Mechanical_parts.jpeg" alt="Mechanical parts">
+                    <img src="media/robotnik/power.png" alt="power distribution">
+                    <img src="media/robotnik/TOF.jpeg" alt="Robot">
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Highlighted Individual Contribution Card -->
+    <div class="contribution-card">
+        <h3>🎯 Individual Contribution & Key Role</h3>
+        <ul>
+            <li><strong>Power system design:</strong> Architected efficient power management networks to regulate multi-voltage rails for high-torque drive motors, control logic, and actuators.</li>
+            <li><strong>Sensor integration:</strong> Integrated IR arrays, ultrasonic sensors, and feedback encoders with precise filtering algorithms to ensure continuous environment tracking.</li>
+            <li><strong>System assembly:</strong> Managed hardware integration, wiring harnesses, and structural alignment for reliable performance under competition constraints.</li>
+        </ul>
+    </div>
+
+    <!-- Technical Specs -->
+    <h3 class="section-subtitle">Technical Specifications</h3>
+    <div class="skills-grid grid-margin">
+        <div class="skill-card">
+            <h3>🤖 Navigation & Control</h3>
+            <p class="card-description">
+                Autonomous path-tracking system utilizing continuous <strong>PID closed-loop feedback</strong> for precision line following and obstacle avoidance.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>⚡ Power Management</h3>
+            <p class="card-description">
+                Dedicated power distribution stage featuring high-discharge LiPo battery protection, localized linear/buck regulation, and transient voltage suppression.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>🎯 Actuation & Mechanism</h3>
+            <p class="card-description">
+                Custom ball-picking mechanism combined with high-rpm motorized launcher and high-torque gearing configured for incline ramp navigation.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>🔌 Sensor Array</h3>
+            <p class="card-description">
+                Multi-sensor feedback layout combining multi-channel analog line sensor arrays, ultrasonic rangefinders, and optical wheel encoders.
+            </p>
+        </div>
+    </div>
+
+    <!-- Embedded Video Demo -->
+    <h3 class="section-subtitle">Demonstrations & Testing</h3>
+    <div class="projects video-grid">
+        <div class="project card-reset">
+            <h3>Final Go</h3>
+            <p class="video-caption">Live demonstration showing task completion, obstacle navigation, and dynamic motion control.</p>
+            <div class="video-container">
+                <iframe 
+                    src="https://www.youtube-nocookie.com/embed/6DnAYfu71ag?origin=http%3A%2F%2Flocalhost%3A8000" 
+                    title="Final Go" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Lakindu Gunasekara</p>
+</footer>
+
+<button id="topButton" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
