@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RF Power Detector | Lakindu Gunasekara</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <a href="index.html" class="logo-link">LG</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav id="siteNav">
+        <a href="index.html#about">About</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#projects" class="active">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="project-detail-section">
+    <!-- Breadcrumb Link -->
+    <p class="breadcrumb-container">
+        <a href="index.html#projects" class="breadcrumb-link">← Back to Projects</a>
+    </p>
+
+    <h2>Multi-Channel RF Power Detector</h2>
+
+    <!-- Overview & Auto Carousel -->
+    <div class="about-content project-overview">
+        <div class="about-text">
+            <p>
+                A high-precision, multi-channel Radio Frequency power measurement system designed to monitor signal strength across targeted sub-GHz bands (433 MHz and 915 MHz). Engineered with high-frequency PCB layout techniques, impedance matching networks, and calibrated logarithmic detection stages to convert incoming RF energy into accurate analog DC voltage levels for digital signal analysis.
+            </p>
+            <div class="project-action-buttons">
+                <a href="https://github.com/LGsekara1/Multi-channel-RF-level-detector.git" 
+                   target="_blank" 
+                   class="github-icon-link" 
+                   aria-label="GitHub Repository">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Carousel wrapped inside about-image container for exact layout alignment -->
+        <div class="about-image">
+            <div class="carousel-container">
+                <div class="carousel-slide" id="carouselSlide">
+                    <img src="media/rf power detector/enclosure.jpeg" alt="Enclosure">
+                    <img src="media/rf power detector/FinalPCB.png" alt="FInal PCB">
+                    <img src="media/rf power detector/PCB 3D.png" alt="PCB 3D">
+                    <img src="media/rf power detector/PCB3D final.png" alt="PCB 3d final">
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Highlighted Individual Contribution Card -->
+    <div class="contribution-card">
+        <h3>🎯 Individual Contribution & Key Role</h3>
+        <ul>
+            <li><strong>Team lead:</strong> Led project architecture, component selection, and managed design milestones from initial simulation to physical testing.</li>
+            <li><strong>RF PCB design:</strong> Performed 50Ω controlled-impedance microstrip routing, ground plane stitching, and parasitic reduction techniques for clean high-frequency RF signal propagation.</li>
+        </ul>
+    </div>
+
+    <!-- Technical Specs -->
+    <h3 class="section-subtitle">Technical Specifications</h3>
+    <div class="skills-grid grid-margin">
+        <div class="skill-card">
+            <h3>📡 Frequency Coverage</h3>
+            <p class="card-description">
+                Dual-channel operation specifically matched for <strong>433 MHz</strong> and <strong>915 MHz</strong> ISM bands with high isolation between reception channels.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>📈 Dynamic Range & Detection</h3>
+            <p class="card-description">
+                Integrates logarithmic RF power detectors delivering a linear-in-dB output response over a wide dynamic range for accurate RSSI reporting.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>⚡ RF Front-End & Matching</h3>
+            <p class="card-description">
+                Custom LC impedance matching networks designed to minimize return loss (S11) and maximize power transfer from antenna interfaces.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>🔌 Hardware Architecture</h3>
+            <p class="card-description">
+                Dedicated multi-layer PCB layout featuring localized power decoupling, dedicated analog/RF ground planes, and low-noise operational amplifiers.
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Lakindu Gunasekara</p>
+</footer>
+
+<button id="topButton" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
