@@ -1225,6 +1225,15 @@ nav a.active{
     border: 0;
 }
 
+.video-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2e8f0;
+    color: #475569;
+    font-weight: 500;
+}
+
 /* GitHub Icon Link */
 .github-icon-link {
     display: inline-flex;
