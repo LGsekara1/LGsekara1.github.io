@@ -1472,3 +1472,37 @@ nav a.active{
     margin-top: 2px;
     line-height: 1.4;
 }
+
+
+/* Multi-Icon Layout for Project Action Buttons */
+.project-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.github-icon-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #0f172a;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.github-icon-link:hover {
+    color: #2563eb;
+    transform: translateY(-3px);
+}
+
+.icon-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 4px;
+    color: #475569;
+}
+
+.github-icon-link:hover .icon-label {
+    color: #2563eb;
+}
