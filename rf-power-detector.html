@@ -45,12 +45,12 @@
     <div class="about-content project-overview">
         <div class="about-text">
             <p>
-                A high-precision, multi-channel Radio Frequency power measurement system designed to monitor signal strength across targeted sub-GHz bands (433 MHz and 915 MHz). Engineered with high-frequency PCB layout techniques, impedance matching networks, and calibrated logarithmic detection stages to convert incoming RF energy into accurate analog DC voltage levels for digital signal analysis.
+                A portable RF detector that shows the relative strength of signals in the 433 MHz and 915 MHz ISM bands. Each channel filters and amplifies the incoming signal, then uses a logarithmic detector to drive a multi-level LED display. The device was developed for RF lab experiments and signal monitoring.
             </p>
             <div class="project-action-buttons">
-                <a href="https://github.com/LGsekara1/Multi-channel-RF-level-detector.git" 
-                   target="_blank" 
-                   class="github-icon-link" 
+                <a href="https://github.com/LGsekara1/Multi-channel-RF-level-detector"
+                   target="_blank" rel="noopener"
+                   class="github-icon-link"
                    aria-label="GitHub Repository">
                     <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
@@ -63,10 +63,11 @@
         <div class="about-image">
             <div class="carousel-container">
                 <div class="carousel-slide" id="carouselSlide">
+                    <img src="media/rf%20power%20detector/schematic_page17.jpg" alt="Assembled RF power detector">
                     <img src="media/rf power detector/enclosure.jpeg" alt="Enclosure">
-                    <img src="media/rf power detector/FinalPCB.png" alt="FInal PCB">
-                    <img src="media/rf power detector/PCB 3D.png" alt="PCB 3D">
-                    <img src="media/rf power detector/PCB3D final.png" alt="PCB 3d final">
+                    <img src="media/rf power detector/FinalPCB.png" alt="Final PCB layout">
+                    <img src="media/rf power detector/PCB 3D.png" alt="Early 3D PCB model">
+                    <img src="media/rf power detector/PCB3D final.png" alt="Final 3D PCB model">
                 </div>
                 <div class="carousel-dots" id="carouselDots"></div>
             </div>
@@ -75,43 +76,167 @@
 
     <!-- Highlighted Individual Contribution Card -->
     <div class="contribution-card">
-        <h3>🎯 Individual Contribution & Key Role</h3>
+        <h3>Individual Contribution</h3>
         <ul>
             <li><strong>Team lead:</strong> Led project architecture, component selection, and managed design milestones from initial simulation to physical testing.</li>
-            <li><strong>RF PCB design:</strong> Performed 50Ω controlled-impedance microstrip routing, ground plane stitching, and parasitic reduction techniques for clean high-frequency RF signal propagation.</li>
+            <li><strong>RF PCB design and documentation:</strong> Routed 50 Ω microstrip traces on the four-layer PCB, with a dedicated RF ground plane and separation between the two RF paths. Contributed to the project documentation.</li>
         </ul>
     </div>
 
-    <!-- Technical Specs -->
     <h3 class="section-subtitle">Technical Specifications</h3>
-    <div class="skills-grid grid-margin">
-        <div class="skill-card">
-            <h3>📡 Frequency Coverage</h3>
-            <p class="card-description">
-                Dual-channel operation specifically matched for <strong>433 MHz</strong> and <strong>915 MHz</strong> ISM bands with high isolation between reception channels.
-            </p>
-        </div>
+    <div class="rf-technical-grid grid-margin">
+        <table class="rf-data-table">
+            <caption>RF characteristics</caption>
+            <thead>
+                <tr><th scope="col">Parameter</th><th scope="col">433 MHz</th><th scope="col">915 MHz</th></tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">Input impedance</th><td colspan="2">50 Ω</td></tr>
+                <tr><th scope="row">Typical LNA gain</th><td>20.25 dB</td><td>17.9 dB</td></tr>
+                <tr><th scope="row">Typical noise figure</th><td>2.3 dB</td><td>2.8 dB</td></tr>
+            </tbody>
+        </table>
+        <table class="rf-data-table">
+            <caption>Power and mechanics</caption>
+            <tbody>
+                <tr><th scope="row">Nominal supply</th><td>9 V DC</td></tr>
+                <tr><th scope="row">Typical supply current</th><td>200 mA</td></tr>
+                <tr><th scope="row">Antenna connector</th><td>Edge-mount SMA</td></tr>
+                <tr><th scope="row">Four-layer PCB</th><td>126.37 mm × 129 mm</td></tr>
+            </tbody>
+        </table>
+    </div>
 
-        <div class="skill-card">
-            <h3>📈 Dynamic Range & Detection</h3>
-            <p class="card-description">
-                Integrates logarithmic RF power detectors delivering a linear-in-dB output response over a wide dynamic range for accurate RSSI reporting.
-            </p>
-        </div>
+    <div class="grid-margin">
+        <h3 class="section-subtitle">System Architecture</h3>
+        <p>The SMA inputs feed ESD protection, band-pass filters and low-noise amplifiers. The LT5534 detectors convert RF power to a DC voltage, and a comparator stage lights more LEDs as signal strength increases. On-board regulators provide 6 V for the LNAs and 5 V for the other circuitry.</p>
+        <figure class="rf-figure rf-block-diagram">
+            <a href="media/rf%20power%20detector/schematic_page18.jpg" aria-label="Open the full-size signal chain diagram">
+                <img src="media/rf%20power%20detector/schematic_page18.jpg" width="796" height="311" loading="lazy" alt="">
+            </a>
+            <figcaption>Functional block diagram</figcaption>
+        </figure>
+    </div>
 
-        <div class="skill-card">
-            <h3>⚡ RF Front-End & Matching</h3>
-            <p class="card-description">
-                Custom LC impedance matching networks designed to minimize return loss (S11) and maximize power transfer from antenna interfaces.
-            </p>
-        </div>
+    <div class="grid-margin">
+        <h3 class="section-subtitle">Schematics, Layout &amp; Response</h3>
+        <details class="rf-gallery">
+            <summary>Circuit Schematics</summary>
+            <div class="rf-technical-grid">
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page1.png" aria-label="Open full-size image for 433 MHz channel schematic">
+                        <img src="media/rf%20power%20detector/schematic_page1.png" width="750" height="501" loading="lazy" alt="">
+                    </a>
+                    <figcaption>433 MHz channel schematic</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page2.png" aria-label="Open full-size image for 433 MHz low-noise amplifier">
+                        <img src="media/rf%20power%20detector/schematic_page2.png" width="718" height="428" loading="lazy" alt="">
+                    </a>
+                    <figcaption>433 MHz low-noise amplifier</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page3.png" aria-label="Open full-size image for LED driver circuit">
+                        <img src="media/rf%20power%20detector/schematic_page3.png" width="560" height="332" loading="lazy" alt="">
+                    </a>
+                    <figcaption>LED driver circuit</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page4.png" aria-label="Open full-size image for Logarithmic detector circuit">
+                        <img src="media/rf%20power%20detector/schematic_page4.png" width="608" height="357" loading="lazy" alt="">
+                    </a>
+                    <figcaption>Logarithmic detector circuit</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page5.png" aria-label="Open full-size image for 433 MHz band-pass filter">
+                        <img src="media/rf%20power%20detector/schematic_page5.png" width="667" height="231" loading="lazy" alt="">
+                    </a>
+                    <figcaption>433 MHz band-pass filter</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page6.png" aria-label="Open full-size image for 915 MHz channel schematic">
+                        <img src="media/rf%20power%20detector/schematic_page6.png" width="751" height="507" loading="lazy" alt="">
+                    </a>
+                    <figcaption>915 MHz channel schematic</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page7.png" aria-label="Open full-size image for 915 MHz low-noise amplifier">
+                        <img src="media/rf%20power%20detector/schematic_page7.png" width="696" height="457" loading="lazy" alt="">
+                    </a>
+                    <figcaption>915 MHz low-noise amplifier</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page8.png" aria-label="Open full-size image for Power supply schematic">
+                        <img src="media/rf%20power%20detector/schematic_page8.png" width="733" height="412" loading="lazy" alt="">
+                    </a>
+                    <figcaption>Power supply schematic</figcaption>
+                </figure>
+            </div>
+        </details>
+        <details class="rf-gallery">
+            <summary>PCB Layout and Stack-Up</summary>
+            <div class="rf-technical-grid">
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page9.jpg" aria-label="Open full-size image for Top copper layer">
+                        <img src="media/rf%20power%20detector/schematic_page9.jpg" width="1280" height="953" loading="lazy" alt="">
+                    </a>
+                    <figcaption>Top copper layer</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page14.jpg" aria-label="Open full-size image for RF ground plane (layer 2)">
+                        <img src="media/rf%20power%20detector/schematic_page14.jpg" width="1280" height="1027" loading="lazy" alt="">
+                    </a>
+                    <figcaption>RF ground plane (layer 2)</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page10.jpg" aria-label="Open full-size image for PCB ground plane (layer 3)">
+                        <img src="media/rf%20power%20detector/schematic_page10.jpg" width="1280" height="941" loading="lazy" alt="">
+                    </a>
+                    <figcaption>PCB ground plane (layer 3)</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page11.jpg" aria-label="Open full-size image for Bottom copper layer">
+                        <img src="media/rf%20power%20detector/schematic_page11.jpg" width="1280" height="957" loading="lazy" alt="">
+                    </a>
+                    <figcaption>Bottom copper layer</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page12.jpg" aria-label="Open full-size image for Four-layer PCB stack-up">
+                        <img src="media/rf%20power%20detector/schematic_page12.jpg" width="1082" height="381" loading="lazy" alt="">
+                    </a>
+                    <figcaption>Four-layer PCB stack-up</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page13.jpg" aria-label="Open full-size image for 3D PCB drawing">
+                        <img src="media/rf%20power%20detector/schematic_page13.jpg" width="1280" height="960" loading="lazy" alt="">
+                    </a>
+                    <figcaption>3D PCB drawing</figcaption>
+                </figure>
+            </div>
+        </details>
+        <details class="rf-gallery">
+            <summary>Frequency Response</summary>
+            <div class="rf-technical-grid">
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page15.png" aria-label="Open full-size image for 433 MHz frequency response">
+                        <img src="media/rf%20power%20detector/schematic_page15.png" width="1183" height="685" loading="lazy" alt="">
+                    </a>
+                    <figcaption>433 MHz frequency response</figcaption>
+                </figure>
+                <figure class="rf-figure">
+                    <a href="media/rf%20power%20detector/schematic_page16.png" aria-label="Open full-size image for 915 MHz frequency response">
+                        <img src="media/rf%20power%20detector/schematic_page16.png" width="906" height="510" loading="lazy" alt="">
+                    </a>
+                    <figcaption>915 MHz frequency response</figcaption>
+                </figure>
+            </div>
+        </details>
+    </div>
 
-        <div class="skill-card">
-            <h3>🔌 Hardware Architecture</h3>
-            <p class="card-description">
-                Dedicated multi-layer PCB layout featuring localized power decoupling, dedicated analog/RF ground planes, and low-noise operational amplifiers.
-            </p>
-        </div>
+    <div>
+        <h3 class="section-subtitle">Team MOSFET</h3>
+        <p>Lakindu Gunasekara, Sithum Peiris, Hiruna Kariyawasam and Chathuka Elapatha</p>
+        <p>Department of Electronic &amp; Telecommunication Engineering, University of Moratuwa</p>
     </div>
 </section>
 

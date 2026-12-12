@@ -1196,6 +1196,83 @@ nav a.active{
     color: #555;
 }
 
+.rf-technical-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.rf-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 0.95rem;
+}
+
+.rf-data-table caption,
+.rf-data-table th,
+.rf-data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #dbe4f0;
+    text-align: left;
+}
+
+.rf-data-table caption,
+.rf-data-table thead {
+    background: #eff6ff;
+    color: #0f172a;
+}
+
+.rf-data-table caption {
+    font-weight: 600;
+}
+
+.rf-gallery {
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid #dbe4f0;
+    border-radius: 14px;
+}
+
+.rf-gallery + .rf-gallery {
+    margin-top: 12px;
+}
+
+.rf-gallery summary {
+    color: #0f172a;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rf-gallery .rf-technical-grid,
+.rf-block-diagram {
+    margin-top: 16px;
+}
+
+.rf-block-diagram {
+    max-width: 796px;
+}
+
+.rf-figure a,
+.rf-figure img {
+    display: block;
+}
+
+.rf-figure img {
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border: 1px solid #dbe4f0;
+    border-radius: 8px;
+}
+
+.rf-figure figcaption {
+    margin-top: 6px;
+    color: #475569;
+    font-size: 0.9rem;
+}
+
 .video-grid {
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 }
