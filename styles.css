@@ -469,6 +469,32 @@ nav a:hover{
     text-underline-offset: 2px;
 }
 
+.skills-graph-pagination:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+    color: #475569;
+    font-size: .73rem;
+}
+
+.skills-graph-pagination button {
+    min-width: 28px;
+    min-height: 28px;
+    border: 0;
+    border-radius: 6px;
+    background: #f1f6ff;
+    color: #1d4ed8;
+    font: inherit;
+    cursor: pointer;
+}
+
+.skills-graph-pagination button:disabled {
+    opacity: .48;
+    cursor: default;
+}
+
 .home-page #projects {
     padding-block-start: clamp(36px, 6svh, 64px);
 }

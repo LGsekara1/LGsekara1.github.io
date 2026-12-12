@@ -10,8 +10,8 @@
  
     <title>Lakindu Gunasekara | Electronics Engineer</title>
  
-    <!-- Keep the homepage asset versions in sync when updating the CSS or JavaScript. -->
-    <link rel="stylesheet" href="styles.css?v=abbe304ba092">
+    <!-- The Pages workflow refreshes asset versions in the deployed copy. -->
+    <link rel="stylesheet" href="styles.css?v=a214b983ba7b">
  
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
@@ -103,6 +103,11 @@
                 <a class="skills-graph-source" hidden></a>
                 <button type="button" class="skills-graph-back" hidden>All topics</button>
             </div>
+            <div class="skills-graph-pagination" role="group" aria-label="Graph pages" hidden>
+                <button type="button" aria-label="Previous page">←</button>
+                <span role="status"></span>
+                <button type="button" aria-label="Next page">→</button>
+            </div>
         </div>
     </div>
 
@@ -114,6 +119,7 @@
 
 
 
+<!-- An optional data-graph-topic on a project card overrides automatic topic matching. -->
 <div class="projects">
 
 
@@ -578,7 +584,7 @@ Lakindu Gunasekara
 <button id="topButton" aria-label="Back to top">↑</button>
  
 <script src="script.js?v=f9ddee6f00d2"></script>
-<script src="skills-graph.js?v=f0b5d615e043"></script>
+<script src="skills-graph.js?v=e1155170adb9"></script>
  
 </body>
  

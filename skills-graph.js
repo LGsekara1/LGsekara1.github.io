@@ -125,6 +125,61 @@
         },
     };
 
+    const topicKeywords = {
+        robotics: /\b(robot(?:s|ic|ics)?|scara|ros\s*2|gazebo|kinematics|pick.and.place)\b/g,
+        control: /\b(pid|odrive|trajectory|feedback control|motor control|simulink|reinforcement learning)\b/g,
+        mechanical: /\b(cad|solidworks|fusion 360|enclosure|3d print(?:ing|ed)?|mechanical|linkage|pneumatic)\b/g,
+        embedded: /\b(embedded|microcontroller|stm32\w*|arduino|esp32|esp.now|firmware|qspi|uart)\b/g,
+        pcb: /\b(pcb|altium|kicad|stack.up|circuit board|layout|schematic capture)\b/g,
+        hardware: /\b(fpga|verilog|systemverilog|nios\s*v|accelerat\w*|avalon|rtl|systolic)\b/g,
+        analog: /\b(analog|rf|radio|antenna|transmitter|receiver|transceiver|mhz|am modulation|impedance)\b/g,
+        vision: /\b(computer vision|machine vision|yolo\w*|object detection|image processing|stereo depth|camera|inference)\b/g,
+        software: /\b(software|python|flask|javascript|dashboard|data|web app|database|api|rss|traceroute|neural network)\b/g,
+    };
+    const corePositions = Object.values(topics).map(topic => topic.point);
+    const topicColors = Object.values(topics).map(topic => topic.color);
+
+    function inferTopic(title, description) {
+        let best = null;
+        let bestScore = 0;
+        for (const [name, pattern] of Object.entries(topicKeywords)) {
+            const titleHits = new Set(title.toLowerCase().match(pattern));
+            const descriptionHits = new Set(description.toLowerCase().match(pattern));
+            const score = titleHits.size * 3 + descriptionHits.size;
+            if (score > bestScore) {
+                best = topics[name];
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+
+    const projectTopics = new Map();
+    document.querySelectorAll('#projects .project').forEach((card) => {
+        const title = card.querySelector('h3')?.textContent.trim();
+        const link = card.querySelector('a.project-btn[href]');
+        if (!title || !link) return;
+
+        const description = card.querySelector('p')?.textContent.trim().replace(/\s+/g, ' ') || 'Featured portfolio project.';
+        const requested = card.dataset.graphTopic?.trim();
+        let group = requested
+            ? Object.entries(topics).find(([id, topic]) => [id, topic.label.toLowerCase()].includes(requested.toLowerCase()))?.[1]
+            : inferTopic(title, description);
+        if (!group) {
+            const label = requested || title;
+            const key = label.toLowerCase();
+            if (!projectTopics.has(key)) {
+                projectTopics.set(key, { label, color: topicColors[projectTopics.size % topicColors.length], skills: [] });
+            }
+            group = projectTopics.get(key);
+        }
+        (group.projects ??= []).push([title, description, ['project', link.getAttribute('href')]]);
+    });
+
+    const allTopics = [...Object.values(topics), ...projectTopics.values()];
+    const topicsPerPage = corePositions.length;
+    const skillsPerPage = 8;
+    const groupEntries = group => [...(group.projects ?? []), ...group.skills];
     const stage = graph.querySelector('.skills-graph-stage');
     const canvas = stage.querySelector('canvas');
     const context = canvas.getContext('2d');
@@ -132,6 +187,9 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const status = graph.querySelector('[role="status"]');
     const source = graph.querySelector('.skills-graph-source');
+    const pagination = graph.querySelector('.skills-graph-pagination');
+    const pageLabel = pagination.querySelector('[role="status"]');
+    const [previousPage, nextPage] = pagination.querySelectorAll('button');
     const bridges = [
         ['robotics', 'control'], ['robotics', 'mechanical'], ['robotics', 'embedded'],
         ['control', 'embedded'], ['control', 'software'], ['embedded', 'pcb'], ['embedded', 'hardware'],
@@ -146,6 +204,8 @@
         return { point, size: index % 13 === 0 ? 1.6 : .55 + index % 5 * .14 };
     });
     let overviewCamera = [0, 0];
+    let overviewPage = 0;
+    let skillPage = 0;
     let activeTopic = null;
     let activeNode = null;
     let camera = [0, 0];
@@ -308,6 +368,13 @@
         }
     }
 
+    function updatePagination(page, total, label) {
+        pagination.hidden = total < 2;
+        pageLabel.textContent = total < 2 ? '' : `${label} ${page + 1} / ${total}`;
+        previousPage.disabled = page === 0;
+        nextPage.disabled = page >= total - 1;
+    }
+
     function makeNode(group, point, label, type, orbit = null) {
         const element = document.createElement(type === 'is-center' ? 'span' : 'button');
         element.className = `skills-graph-node ${type}`;
@@ -335,41 +402,53 @@
         setDetails('');
         let target = null;
 
-        Object.values(topics).forEach((group, groupIndex) => {
-            const hub = makeNode(group, group.point, group.label, 'is-hub');
+        const visibleTopics = allTopics.slice(overviewPage * topicsPerPage, (overviewPage + 1) * topicsPerPage);
+        updatePagination(overviewPage, Math.ceil(allTopics.length / topicsPerPage), 'Topics');
+        visibleTopics.forEach((group, groupIndex) => {
+            const location = group.point ?? (visibleTopics.length === 1 ? origin : corePositions[groupIndex]);
+            const hub = makeNode(group, location, group.label, 'is-hub');
             hub.addEventListener('click', () => showTopic(group));
             if (group === returnFocus) target = hub;
 
             const heading = Math.sin(groupIndex * 1.6) * .46;
             const tilt = .68 + groupIndex % 3 * .20;
             const rings = [
-                addTrack(group.point, .17, heading, tilt, group.color),
-                addTrack(group.point, .29, heading + .24, tilt + .11, group.color),
+                addTrack(location, .17, heading, tilt, group.color),
+                addTrack(location, .29, heading + .24, tilt + .11, group.color),
             ];
-            group.skills.forEach(([label], index) => {
+            const entries = groupEntries(group);
+            entries.forEach(([label], index) => {
                 const track = rings[index % 2];
-                const phase = fullTurn * index / group.skills.length + groupIndex * .61;
+                const phase = fullTurn * index / entries.length + groupIndex * .61;
                 const speed = index % 2 ? .11 : .18;
                 makeNode(group, orbitPoint(track, phase), label, 'is-dot', { track, phase, speed })
                     .addEventListener('click', () => showTopic(group, index));
             });
         });
-        bridges.forEach(([from, to]) => edges.push({ from: topics[from].point, to: topics[to].point, color: '#7294bf', overviewBridge: true }));
+        if (overviewPage === 0) {
+            bridges.forEach(([from, to]) => edges.push({ from: topics[from].point, to: topics[to].point, color: '#7294bf', overviewBridge: true }));
+        }
         scheduleDraw();
         target?.focus({ preventScroll: true });
     }
 
-    function showTopic(group, initial = -1) {
-        overviewCamera = [...camera];
+    function showTopic(group, initial = -1, page = Math.floor(Math.max(initial, 0) / skillsPerPage)) {
+        if (!activeTopic) overviewCamera = [...camera];
         beginView(group);
         camera = [0, 0];
-        const rowCount = Math.ceil(group.skills.length / 2);
+        const entries = groupEntries(group);
+        skillPage = page;
+        const first = page * skillsPerPage;
+        const visibleSkills = entries.slice(first, first + skillsPerPage);
+        const rowCount = Math.ceil(visibleSkills.length / 2);
+        updatePagination(page, Math.ceil(entries.length / skillsPerPage), 'Skills');
         makeNode(group, origin, '', 'is-center');
         addTrack(origin, .36, -.34, .80, group.color);
         addTrack(origin, .67, .24, .95, group.color);
 
-        const skills = group.skills.map(([label], index) => {
-            const point = [index % 2 ? .58 : -.58, -.74 + Math.floor(index / 2) * 1.48 / (rowCount - 1), index % 2 ? .31 : -.2];
+        const skills = visibleSkills.map(([label], index) => {
+            const y = rowCount > 1 ? -.74 + Math.floor(index / 2) * 1.48 / (rowCount - 1) : 0;
+            const point = [index % 2 ? .58 : -.58, y, index % 2 ? .31 : -.2];
             edges.push({ from: origin, to: point, color: group.color });
             return makeNode(group, point, label, 'is-skill');
         });
@@ -380,16 +459,30 @@
             if (index < 0) {
                 setDetails(`${group.label} · Select a skill to see the project behind it.`);
             } else {
-                const [label, description, project] = group.skills[index];
+                const [label, description, project] = visibleSkills[index];
                 setDetails(`${label} · ${description}`, project);
             }
             scheduleDraw();
         }
 
         skills.forEach((element, index) => element.addEventListener('click', () => select(index)));
-        select(initial);
-        skills[Math.max(initial, 0)].focus({ preventScroll: true });
+        const visibleIndex = initial < 0 ? -1 : initial - first;
+        select(visibleIndex);
+        skills[Math.max(visibleIndex, 0)].focus({ preventScroll: true });
     }
+
+    function changePage(offset) {
+        if (activeTopic) {
+            showTopic(activeTopic, -1, skillPage + offset);
+        } else {
+            overviewPage += offset;
+            showOverview();
+            stage.querySelector('.is-hub')?.focus({ preventScroll: true });
+        }
+    }
+
+    previousPage.addEventListener('click', () => changePage(-1));
+    nextPage.addEventListener('click', () => changePage(1));
 
     function rotate(deltaX, deltaY) {
         camera[0] += deltaX;
