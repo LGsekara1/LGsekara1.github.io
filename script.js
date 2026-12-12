@@ -2,93 +2,75 @@
    Element references
 ================================ */
 
-const header      = document.querySelector('header');
 const navToggle    = document.getElementById('navToggle');
 const siteNav       = document.getElementById('siteNav');
 const navLinks      = document.querySelectorAll('nav a');
-const sections       = document.querySelectorAll('section[id]');
 const topButton      = document.getElementById('topButton');
 
 /* ==============================
    Mobile nav toggle
 ================================ */
 
-navToggle.addEventListener('click', () => {
-    const isOpen = siteNav.classList.toggle('open');
+function setNavOpen(isOpen) {
+    siteNav.classList.toggle('open', isOpen);
     navToggle.classList.toggle('open', isOpen);
-    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-});
-
-// Close the mobile menu after a link is tapped
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        siteNav.classList.remove('open');
-        navToggle.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-    });
-});
-
-/* ==============================
-   Scrollspy — highlight the nav
-   link for the section in view
-
-   Uses IntersectionObserver instead of manual
-   scroll-position math: we watch a thin horizontal
-   "trigger line" just below the fixed header, and
-   whichever section is crossing that line is marked
-   active. This is what the browser itself uses to
-   track layout, so it can't drift out of sync the
-   way hand-rolled offset math can.
-================================ */
-
-function setActiveLink(sectionId) {
-
-    navLinks.forEach(link => {
-        const linkTarget = link.getAttribute('href').replace('#', '');
-        link.classList.toggle('active', linkTarget === sectionId);
-    });
-
+    navToggle.setAttribute('aria-expanded', String(isOpen));
 }
 
+navToggle.addEventListener('click', () => {
+    setNavOpen(!siteNav.classList.contains('open'));
+});
+
+navLinks.forEach(link => {
+    link.addEventListener('click', () => setNavOpen(false));
+});
+
+document.querySelector('.home-header .logo')?.addEventListener('click', () => setNavOpen(false));
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && siteNav.classList.contains('open')) {
+        setNavOpen(false);
+        navToggle.focus();
+    }
+});
+
+/* Highlight the homepage section at its anchor offset. */
 function initScrollSpy() {
+    const sectionLinks = [...navLinks].filter(link => link.getAttribute('href').startsWith('#'));
+    const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+    if (!sections.length) return;
 
-    const headerHeight = header.offsetHeight;
+    let activeIndex = -1;
+    let anchorOffset;
 
-    // Trigger line sits just under the header. The bottom margin is
-    // pulled up a lot so the "active zone" stays a thin strip near
-    // the top of the viewport rather than the whole screen — that's
-    // what lets short sections (like Education) get their turn
-    // instead of being swallowed by a taller neighbour.
-    const spyObserver = new IntersectionObserver((entries) => {
-
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                setActiveLink(entry.target.id);
-            }
+    function updateActiveLink() {
+        let nextIndex = -1;
+        sections.forEach((section, index) => {
+            if (section.getBoundingClientRect().top <= anchorOffset) nextIndex = index;
         });
-
-    }, {
-        root: null,
-        rootMargin: `-${headerHeight + 10}px 0px -75% 0px`,
-        threshold: 0
-    });
-
-    sections.forEach(section => spyObserver.observe(section));
-
-    // Fallback: once the user reaches the bottom of the page, force
-    // the last section's link active even if that section is too
-    // short to ever cross the trigger line on its own.
-    window.addEventListener('scroll', () => {
 
         const scrolledToBottom =
             window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        if (scrolledToBottom) nextIndex = sections.length - 1;
+        if (nextIndex === activeIndex) return;
 
-        if (scrolledToBottom && sections.length) {
-            setActiveLink(sections[sections.length - 1].id);
-        }
+        activeIndex = nextIndex;
+        sectionLinks.forEach((link, index) => {
+            const isActive = index === activeIndex;
+            link.classList.toggle('active', isActive);
+            if (isActive) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
+    }
 
-    });
+    function updateAnchorOffset() {
+        anchorOffset = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 2;
+        updateActiveLink();
+    }
 
+    updateAnchorOffset();
+    window.addEventListener('resize', updateAnchorOffset);
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
 }
 
 initScrollSpy();
