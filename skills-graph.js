@@ -131,21 +131,24 @@
         mechanical: /\b(cad|solidworks|fusion 360|enclosure|3d print(?:ing|ed)?|mechanical|linkage|pneumatic)\b/g,
         embedded: /\b(embedded|microcontroller|stm32\w*|arduino|esp32|esp.now|firmware|qspi|uart)\b/g,
         pcb: /\b(pcb|altium|kicad|stack.up|circuit board|layout|schematic capture)\b/g,
-        hardware: /\b(fpga|verilog|systemverilog|nios\s*v|accelerat\w*|avalon|rtl|systolic)\b/g,
+        hardware: /\b(fpga|verilog|systemverilog|nios\s*v|accelerat\w*|avalon|rtl|systolic|integer (?:multiplier|divider))\b/g,
         analog: /\b(analog|rf|radio|antenna|transmitter|receiver|transceiver|mhz|am modulation|impedance)\b/g,
         vision: /\b(computer vision|machine vision|yolo\w*|object detection|image processing|stereo depth|camera|inference)\b/g,
-        software: /\b(software|python|flask|javascript|dashboard|data|web app|database|api|rss|traceroute|neural network)\b/g,
+        software: /\b(software|python|flask|javascript|typescript|html|jupyter notebook|dashboard|data|web app|database|api|rss|traceroute|neural network)\b/g,
     };
     const corePositions = Object.values(topics).map(topic => topic.point);
     const topicColors = Object.values(topics).map(topic => topic.color);
 
-    function inferTopic(title, description) {
+    function inferTopic(title, description, tags = [], language = '') {
         let best = null;
         let bestScore = 0;
+        const tagText = tags.join(' ').replace(/[-_]/g, ' ').toLowerCase();
         for (const [name, pattern] of Object.entries(topicKeywords)) {
             const titleHits = new Set(title.toLowerCase().match(pattern));
             const descriptionHits = new Set(description.toLowerCase().match(pattern));
-            const score = titleHits.size * 3 + descriptionHits.size;
+            const tagHits = new Set(tagText.match(pattern));
+            const languageHits = new Set(language.toLowerCase().match(pattern));
+            const score = titleHits.size * 3 + tagHits.size * 2 + descriptionHits.size + languageHits.size;
             if (score > bestScore) {
                 best = topics[name];
                 bestScore = score;
@@ -155,16 +158,10 @@
     }
 
     const projectTopics = new Map();
-    document.querySelectorAll('#projects .project').forEach((card) => {
-        const title = card.querySelector('h3')?.textContent.trim();
-        const link = card.querySelector('a.project-btn[href]');
-        if (!title || !link) return;
-
-        const description = card.querySelector('p')?.textContent.trim().replace(/\s+/g, ' ') || 'Featured portfolio project.';
-        const requested = card.dataset.graphTopic?.trim();
+    function addProject({ title, description, link, requested, tags, language }) {
         let group = requested
             ? Object.entries(topics).find(([id, topic]) => [id, topic.label.toLowerCase()].includes(requested.toLowerCase()))?.[1]
-            : inferTopic(title, description);
+            : inferTopic(title, description, tags, language);
         if (!group) {
             const label = requested || title;
             const key = label.toLowerCase();
@@ -173,7 +170,40 @@
             }
             group = projectTopics.get(key);
         }
-        (group.projects ??= []).push([title, description, ['project', link.getAttribute('href')]]);
+        (group.projects ??= []).push([title, description, link]);
+    }
+
+    function githubRepo(url) {
+        const match = url.match(/^https:\/\/github\.com\/([^/]+\/[^/?#]+)/i);
+        return match?.[1].toLowerCase().replace(/\.git$/, '');
+    }
+
+    const listedRepos = new Set(Object.values(projects).map(([, url]) => githubRepo(url)));
+    document.querySelectorAll('#projects .project').forEach((card) => {
+        const title = card.querySelector('h3')?.textContent.trim();
+        const link = card.querySelector('a.project-btn[href]');
+        if (!title || !link) return;
+
+        listedRepos.add(card.dataset.githubRepo?.trim().toLowerCase() || githubRepo(link.href));
+        addProject({
+            title,
+            description: card.querySelector('p')?.textContent.trim().replace(/\s+/g, ' ') || 'Featured portfolio project.',
+            link: ['project', link.getAttribute('href')],
+            requested: card.dataset.graphTopic?.trim(),
+        });
+    });
+
+    const repositories = JSON.parse(document.getElementById('github-projects')?.textContent || '[]');
+    repositories.forEach((repo) => {
+        if (listedRepos.has(githubRepo(repo.url))) return;
+        const title = repo.name.replace(/[-_]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim();
+        addProject({
+            title,
+            description: repo.description || 'Public GitHub project.',
+            link: ['repository', repo.url],
+            tags: repo.topics,
+            language: repo.language,
+        });
     });
 
     const allTopics = [...Object.values(topics), ...projectTopics.values()];
