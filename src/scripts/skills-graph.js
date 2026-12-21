@@ -656,8 +656,8 @@
     function update() {
         const n = hover || focus;
         info.textContent = n
-            ? n.name + ' ? ' + (n.description || [...n.links].map((a) => a.name).join(', '))
-            : '? Fields    ? Projects    ? Skills   /   Select a node to explore connections';
+            ? n.name + ' \u00B7 ' + (n.description || [...n.links].map((a) => a.name).join(', '))
+            : '\u25CF Fields\u2003\u25CE Projects\u2003\u2022 Skills / Select a node to explore connections';
         source.hidden = !focus?.url;
         if (focus?.url) {
             source.href = focus.url;
