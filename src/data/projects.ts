@@ -1,6 +1,8 @@
 export interface Project {
     slug: string;
-    repo: string;
+    repo: string | string[];
+    graphTopic?: string;
+    fitImage?: boolean;
     title: string;
     status: 'Completed' | 'Ongoing';
     description: string;
@@ -64,6 +66,35 @@ export const projects: Project[] = [
         status: "Completed",
         description: "A transmitter and receiver that uses AM at 27MHz using classic analog electronics.",
         image: "media/27MHz_TX_RX.png"
+    },
+    {
+        slug: "gp7-project",
+        repo: "LGsekara1/YASCAWA_GP7_sim",
+        graphTopic: "robotics",
+        title: "Yaskawa GP7 Simulated Manipulation",
+        status: "Completed",
+        description: "A six-axis robot picks up a cube and places it upright in Gazebo. A ROS 2 dashboard tracks the arm and gripper throughout the move.",
+        image: "media/gp7/gazebo_world.png"
+    },
+    {
+        slug: "ecg-monitor",
+        repo: "LGsekara1/ECG_Monitor",
+        graphTopic: "pcb",
+        title: "ECG Monitor",
+        status: "Completed",
+        description: "A four-layer wearable ECG board combines analog signal conditioning, 24-bit conversion and Bluetooth Low Energy on a single PCB.",
+        image: "media/ecg/3D_PCB.png",
+        fitImage: true
+    },
+    {
+        slug: "digital-arithmetic",
+        repo: ["LGsekara1/Integer_divider", "LGsekara1/Integer_Multiplier", "LGsekara1/Matrix_Multiplier"],
+        graphTopic: "hardware",
+        title: "Configurable Digital Arithmetic Circuits",
+        status: "Completed",
+        description: "Three SystemVerilog projects explore integer division, integer multiplication and matrix multiplication on the DE0-Nano FPGA.",
+        image: "media/arithmetic/matrix_systolic_architecture.svg",
+        fitImage: true
     }
 ];
 

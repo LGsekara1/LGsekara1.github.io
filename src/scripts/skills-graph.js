@@ -184,7 +184,8 @@
         const link = card.querySelector('a.project-btn[href]');
         if (!title || !link) return;
 
-        listedRepos.add(card.dataset.githubRepo?.trim().toLowerCase() || githubRepo(link.href));
+        const repos = card.dataset.githubRepo?.trim().toLowerCase() || githubRepo(link.href);
+        repos?.split(/\s+/).forEach(repo => listedRepos.add(repo));
         addProject({
             title,
             description: card.querySelector('p')?.textContent.trim().replace(/\s+/g, ' ') || 'Featured portfolio project.',
@@ -193,6 +194,9 @@
         });
     });
 
+    const repositoryTopics = new Map([
+        ['portfolio', 'software'],
+    ]);
     const repositories = JSON.parse(document.getElementById('github-projects')?.textContent || '[]');
     repositories.forEach((repo) => {
         if (listedRepos.has(githubRepo(repo.url))) return;
@@ -201,6 +205,7 @@
             title,
             description: repo.description || 'Public GitHub project.',
             link: ['repository', repo.url],
+            requested: repositoryTopics.get(repo.name.toLowerCase()),
             tags: repo.topics,
             language: repo.language,
         });

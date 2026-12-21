@@ -1,0 +1,21 @@
+---
+interface Props {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+}
+const { src, alt, width, height } = Astro.props;
+---
+<figure class="project-figure" style={{ maxWidth: width + 'px' }}>
+    <a href={src}>
+        <img src={src} alt={alt} width={width} height={height} loading="lazy">
+    </a>
+    <figcaption><slot /></figcaption>
+</figure>
+
+<style>
+    figure {
+        margin: 20px auto 0;
+    }
+</style>

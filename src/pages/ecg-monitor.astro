@@ -1,0 +1,50 @@
+---
+import ProjectLayout from '../layouts/ProjectLayout.astro';
+import ProjectFigure from '../components/ProjectFigure.astro';
+import RepositoryLink from '../components/RepositoryLink.astro';
+---
+<ProjectLayout title="ECG Monitor" heading="ECG Monitor">
+    <div class="about-content project-overview">
+        <div class="about-text">
+            <p>
+                This wearable ECG monitor design brings the electrode inputs, signal
+                conditioning, digitization and Bluetooth Low Energy radio onto a
+                four-layer PCB designed in Altium Designer.
+            </p>
+            <p>
+                The layout keeps the low-amplitude electrode signals close to the
+                analog front end, away from the switching converter and digital
+                circuitry. Two continuous inner ground planes provide return paths
+                across the board.
+            </p>
+            <div class="project-action-buttons">
+                <RepositoryLink href="https://github.com/LGsekara1/ECG_Monitor" caption="Repo" label="ECG monitor design on GitHub" />
+            </div>
+        </div>
+        <div class="about-image">
+            <ProjectFigure src="media/ecg/3D_PCB.png" width={435} height={340}
+                alt="Altium 3D view of the populated ECG monitor PCB">
+                3D PCB view showing component placement on the wearable board.
+            </ProjectFigure>
+        </div>
+    </div>
+
+    <div class="contribution-card">
+        <h3>Individual Contribution</h3>
+        <ul>
+            <li>Designed the controller and ECG signal conditioning schematics.</li>
+            <li>Laid out the four-layer mixed-signal PCB in Altium Designer.</li>
+        </ul>
+    </div>
+
+    <h3 class="section-subtitle">System Block Diagram</h3>
+    <p>
+        The AD8233 amplifies and conditions the electrode signal before the
+        ADS1220 converts it into 24-bit samples. The nRF52832 microcontroller
+        reads the samples over SPI and transmits them over Bluetooth Low Energy.
+    </p>
+    <ProjectFigure src="media/ecg/block.png" width={1183} height={592}
+        alt="ECG signal path from electrodes to the AD8233, ADS1220 and nRF52832, with battery charging and voltage regulation">
+        A rechargeable cell powers the board through separate analog and digital regulators.
+    </ProjectFigure>
+</ProjectLayout>

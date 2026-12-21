@@ -1,0 +1,113 @@
+---
+import ProjectLayout from '../layouts/ProjectLayout.astro';
+import ProjectFigure from '../components/ProjectFigure.astro';
+import RepositoryLink from '../components/RepositoryLink.astro';
+---
+<ProjectLayout title="Configurable Digital Arithmetic Circuits" heading="Configurable Digital Arithmetic Circuits">
+    <p class="grid-margin">
+        These three SystemVerilog designs run on the DE0-Nano’s Cyclone IV E FPGA.
+        Each uses a serial terminal to send operands and read results over UART.
+        Quartus selects the arithmetic architecture at build time. The operator
+        can then change the integer width or matrix size between calculations.
+    </p>
+
+    <div class="integer-designs grid-margin">
+        <article id="integer-divider">
+            <h3 class="section-subtitle">Integer Divider</h3>
+            <p>
+                The signed divider returns the quotient, remainder and clock-cycle
+                count. Six implementations compare how much logic and time it takes
+                to divide the same operands.
+            </p>
+            <p>
+                All six accept <strong>8, 16, 32 and 64 bits</strong>. The radix-4
+                restoring, radix-2 restoring, radix-2 non-restoring and bit-serial
+                designs also support <strong>128 bits</strong>. The two reciprocal-based
+                designs reach the board’s logic limit at 64 bits.
+            </p>
+            <div class="project-action-buttons">
+                <RepositoryLink href="https://github.com/LGsekara1/Integer_divider" label="Integer divider on GitHub" caption="Divider" />
+            </div>
+        </article>
+
+        <article id="integer-multiplier">
+            <h3 class="section-subtitle">Integer Multiplier</h3>
+            <p>
+                The multiplier accepts signed or unsigned operands of
+                <strong>8, 16, 32, 64 or 128 bits</strong>. Four implementations
+                pair a Wallace or Dadda reduction tree with either a Brent–Kung
+                adder or the SystemVerilog addition operator.
+            </p>
+            <p>
+                For a 128-bit multiplication, the controller splits each input into
+                two 64-bit halves. It reuses the same 64 × 64 core four times and
+                combines the shifted products into a full 256-bit result.
+            </p>
+            <div class="project-action-buttons">
+                <RepositoryLink href="https://github.com/LGsekara1/Integer_Multiplier" label="Integer multiplier on GitHub" caption="Multiplier" />
+            </div>
+        </article>
+    </div>
+
+    <article id="matrix-multiplier">
+        <h3 class="section-subtitle">Matrix Multiplier</h3>
+        <p>
+            Both the systolic array and the distributed multiply-accumulate (MAC)
+            array multiply signed <strong>3 × 3, 5 × 5 and 7 × 7 matrices</strong>.
+            Each design reuses nine MAC units to compute one tile of the output at a time.
+            The systolic array passes inputs between neighbouring units, while the
+            distributed design supplies all active units directly.
+        </p>
+        <div class="project-action-buttons">
+            <RepositoryLink href="https://github.com/LGsekara1/Matrix_Multiplier" label="Matrix multiplier on GitHub" caption="Matrix multiplier" />
+        </div>
+        <ProjectFigure src="media/arithmetic/matrix_systolic_architecture.svg" width={1600} height={820}
+            alt="Systolic matrix multiplier with input memories, a staggered operand feeder, nine processing elements and result memory">
+            The 3 × 3 array handles larger matrices by moving across the output in tiles, including partial tiles at the edges.
+        </ProjectFigure>
+        <table class="rf-data-table">
+            <caption>Simulated computation time in clock cycles at 50 MHz</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Matrix size</th>
+                    <th scope="col">Systolic array</th>
+                    <th scope="col">Distributed MAC</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">3 × 3</th><td>8</td><td>4</td></tr>
+                <tr><th scope="row">5 × 5</th><td>36</td><td>24</td></tr>
+                <tr><th scope="row">7 × 7</th><td>96</td><td>72</td></tr>
+            </tbody>
+        </table>
+        <p>Both designs matched the reference result for all 83 output elements across the three matrix sizes.</p>
+    </article>
+</ProjectLayout>
+
+<style>
+    .integer-designs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+        gap: 32px;
+    }
+
+    .integer-designs article {
+        display: flex;
+        flex-direction: column;
+        padding: clamp(18px, 3vw, 30px);
+        background: white;
+        border-top: 5px solid #2563eb;
+        border-radius: 18px;
+        box-shadow: 0 12px 25px rgb(0 0 0 / 6%);
+    }
+
+    .integer-designs .project-action-buttons {
+        margin-top: auto;
+        padding-top: 20px;
+    }
+
+    table {
+        margin: 28px 0 16px;
+        overflow-wrap: anywhere;
+    }
+</style>

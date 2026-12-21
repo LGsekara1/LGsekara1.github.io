@@ -1,0 +1,53 @@
+---
+import ProjectLayout from '../layouts/ProjectLayout.astro';
+import ProjectFigure from '../components/ProjectFigure.astro';
+import RepositoryLink from '../components/RepositoryLink.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+---
+<ProjectLayout title="Yaskawa GP7 Simulated Manipulation" heading="Yaskawa GP7 Simulated Manipulation">
+    <div class="about-content project-overview">
+        <div class="about-text">
+            <p>
+                In this ROS 2 and Gazebo simulation, a six-axis Yaskawa MOTOMAN-GP7
+                picks up a 5 cm cube and places it upright at the centre of a raised platform.
+                The cube can start at different points within the arm’s reach.
+            </p>
+            <p>
+                A damped least-squares inverse kinematics solver converts each target
+                gripper pose into six joint angles. Synchronized S-curve trajectories
+                bring all six joints to each waypoint together.
+            </p>
+            <div class="project-action-buttons">
+                <RepositoryLink href="https://github.com/LGsekara1/YASCAWA_GP7_sim" caption="Repo" label="GP7 simulation on GitHub" />
+            </div>
+        </div>
+        <div class="about-image">
+            <VideoEmbed id="GZT9YBFuq4A" title="Yaskawa GP7 pick-and-place simulation in Gazebo" />
+        </div>
+    </div>
+
+    <div class="grid-margin">
+        <h3 class="section-subtitle">Coordinate Frames in RViz</h3>
+        <p>
+            Each link has its own coordinate frame. Following the frames from the
+            base to the gripper shows how each joint rotation changes the tool’s
+            position and orientation.
+        </p>
+        <ProjectFigure src="media/gp7/rviz_frames.png" width={711} height={570}
+            alt="RViz view of the GP7 arm with coordinate axes overlaid on its links">
+            RViz displays the link frames on the robot model exported from SolidWorks.
+        </ProjectFigure>
+    </div>
+
+    <h3 class="section-subtitle">Pick-and-Place Dashboard</h3>
+    <p>
+        The operator can set the cube’s starting coordinates or choose a random
+        reachable position, run the sequence and reset the scene. The dashboard
+        uses the joint angles reported by Gazebo to reconstruct the gripper path
+        through forward kinematics.
+    </p>
+    <ProjectFigure src="media/gp7/dashboard.png" width={1308} height={846}
+        alt="GP7 dashboard with simulation controls, joint plots and a top view of the gripper path">
+        The joint plots show how the six axes move together. The top view and height trace show where the cube is lifted and lowered.
+    </ProjectFigure>
+</ProjectLayout>
