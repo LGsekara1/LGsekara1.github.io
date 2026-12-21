@@ -6,15 +6,24 @@
         grip: ['GRIP', 'grip-project.html'],
         robotnik: ['Robotnik repository', 'https://github.com/LGsekara1/Robotnik'],
         rf: ['RF Power Detector', 'rf-power-detector.html'],
-        rfReport: ['RF detector design report', 'https://github.com/LGsekara1/Multi-channel-RF-level-detector/blob/main/docs/Multilevel_RF_Power_Detector_Final_report%20%281%29.pdf'],
+        rfReport: [
+            'RF detector design report',
+            'https://github.com/LGsekara1/Multi-channel-RF-level-detector/blob/main/docs/Multilevel_RF_Power_Detector_Final_report%20%281%29.pdf',
+        ],
         radio: ['27 MHz AM Transceiver', 'am-transceiver-project.html'],
         stereo: ['Stereo accelerator', 'hw-accelerator-project.html'],
-        rtl: ['Stereo accelerator repository', 'https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator'],
+        rtl: [
+            'Stereo accelerator repository',
+            'https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator',
+        ],
         gp7: ['Yaskawa GP7 simulation', 'https://github.com/LGsekara1/YASCAWA_GP7_sim'],
         matrix: ['FPGA matrix multiplier', 'https://github.com/LGsekara1/Matrix_Multiplier'],
         divider: ['FPGA integer divider', 'https://github.com/LGsekara1/Integer_divider'],
         pid: ['PID tuning experiment', 'https://github.com/LGsekara1/Gune-RLAgent-for-PID'],
-        vision: ['GRIP vision repository', 'https://github.com/LGsekara1/Glove_Rejection_and_Inspection_Process_-GRIP-'],
+        vision: [
+            'GRIP vision repository',
+            'https://github.com/LGsekara1/Glove_Rejection_and_Inspection_Process_-GRIP-',
+        ],
         predictor: ['Department Predictor', 'https://github.com/LGsekara1/Department-predictor'],
         grades: ['CGPA generator', 'https://github.com/LGsekara1/CGPA-gen'],
         routes: ['Traceroute Visualizer', 'https://github.com/LGsekara1/TraceRoute_Visualizer'],
@@ -24,73 +33,180 @@
 
     const topics = {
         robotics: {
-            label: 'Robotics', color: '#0f766e', point: [-.66, -.64, .18],
+            label: 'Robotics',
+            color: '#0f766e',
             skills: [
-                ['SCARA kinematics', 'Forward and inverse kinematics for the five-bar pick-and-place arm.', projects.grip],
-                ['ROS 2', 'Node-based coordination for a simulated six-axis pick-and-place cell.', projects.gp7],
-                ['Gazebo & RViz', 'Robot simulation and coordinate-frame inspection for the GP7 arm.', projects.gp7],
-                ['Trajectory planning', 'Synchronized S-curve joint motion for the GP7 pick-and-place sequence.', projects.gp7],
-                ['Mobile navigation', 'Line and wall following with IR and time-of-flight sensor feedback.', projects.robotnik],
+                [
+                    'SCARA kinematics',
+                    'Forward and inverse kinematics for the five-bar pick-and-place arm.',
+                    projects.grip,
+                ],
+                [
+                    'ROS 2',
+                    'Node-based coordination for a simulated six-axis pick-and-place cell.',
+                    projects.gp7,
+                ],
+                [
+                    'Gazebo & RViz',
+                    'Robot simulation and coordinate-frame inspection for the GP7 arm.',
+                    projects.gp7,
+                ],
+                [
+                    'Trajectory planning',
+                    'Synchronized S-curve joint motion for the GP7 pick-and-place sequence.',
+                    projects.gp7,
+                ],
+                [
+                    'Mobile navigation',
+                    'Line and wall following with IR and time-of-flight sensor feedback.',
+                    projects.robotnik,
+                ],
                 ['Sensor fusion', 'Learning topic for combining observations from multiple sensors.'],
             ],
         },
         control: {
-            label: 'Control Systems', color: '#4338ca', point: [.01, -.7, -.29],
+            label: 'Control Systems',
+            color: '#4338ca',
             skills: [
-                ['PID control', 'Step-response testing and tuning in the GRIP commissioning dashboard.', projects.grip],
-                ['ODrive & BLDC', 'Cascaded motor loops and feedback from absolute joint encoders.', projects.grip],
-                ['DC motor modeling', 'A simulated motor plant for evaluating closed-loop PID behavior.', projects.pid],
-                ['PPO tuning', 'A reinforcement-learning experiment for PID tuning on the simulated plant.', projects.pid],
-                ['MATLAB & Simulink', 'Modeling and simulation coursework through MathWorks Onramp.', projects.linkedin],
+                [
+                    'PID control',
+                    'Step-response testing and tuning in the GRIP commissioning dashboard.',
+                    projects.grip,
+                ],
+                [
+                    'ODrive & BLDC',
+                    'Cascaded motor loops and feedback from absolute joint encoders.',
+                    projects.grip,
+                ],
+                [
+                    'DC motor modeling',
+                    'A simulated motor plant for evaluating closed-loop PID behavior.',
+                    projects.pid,
+                ],
+                [
+                    'PPO tuning',
+                    'A reinforcement-learning experiment for PID tuning on the simulated plant.',
+                    projects.pid,
+                ],
+                [
+                    'MATLAB & Simulink',
+                    'Modeling and simulation coursework through MathWorks Onramp.',
+                    projects.linkedin,
+                ],
                 ['Motion profiling', 'Trapezoidal motion profiles for the SCARA prototype.', projects.grip],
             ],
         },
         mechanical: {
-            label: 'Mechanical CAD', color: '#9a5412', point: [.66, -.64, -.02],
+            label: 'Mechanical CAD',
+            color: '#9a5412',
             skills: [
                 ['Fusion360', 'CAD models.', projects.gp7],
                 ['Five-bar linkages', 'A closed-chain mechanism for fast planar positioning.', projects.grip],
                 ['3D printing', 'Fabricated prototype joints for the GRIP mechanism.', projects.linkedin],
-                ['Pneumatic actuation', 'A vacuum end effector for gripping gloves on the prototype.', projects.grip],
-                ['Enclosure CAD', 'A custom enclosure integrating the RF detector board and LED display.', projects.rf],
+                [
+                    'Pneumatic actuation',
+                    'A vacuum end effector for gripping gloves on the prototype.',
+                    projects.grip,
+                ],
+                [
+                    'Enclosure CAD',
+                    'A custom enclosure integrating the RF detector board and LED display.',
+                    projects.rf,
+                ],
             ],
         },
         embedded: {
-            label: 'Embedded Systems', color: '#0369a1', point: [-.69, -.03, -.22],
+            label: 'Embedded Systems',
+            color: '#0369a1',
             skills: [
                 ['STM32H7', 'Supervisory control for the GRIP robot and its peripherals.', projects.grip],
-                ['Arduino Mega', 'Integrated the Robotnik sensors and actuators on an Arduino Mega 2560.', projects.robotnik],
-                ['UART, SPI & CAN', 'Communication interfaces on the robot controller and encoder boards.', projects.grip],
-                ['QSPI storage', 'External flash used for redundant data storage on GRIP.', projects.linkedin],
+                [
+                    'Arduino Mega',
+                    'Integrated the Robotnik sensors and actuators on an Arduino Mega 2560.',
+                    projects.robotnik,
+                ],
+                [
+                    'UART, SPI & CAN',
+                    'Communication interfaces on the robot controller and encoder boards.',
+                    projects.grip,
+                ],
+                [
+                    'QSPI storage',
+                    'External flash used for redundant data storage on GRIP.',
+                    projects.linkedin,
+                ],
                 ['Watchdogs', 'Fault monitoring for the motion controller and motor drives.', projects.grip],
-                ['Embedded architecture', 'Coursework in embedded hardware and software architecture.', projects.linkedin],
+                [
+                    'Embedded architecture',
+                    'Coursework in embedded hardware and software architecture.',
+                    projects.linkedin,
+                ],
             ],
         },
         pcb: {
-            label: 'PCB Design', color: '#1d4ed8', point: [0, .01, .44],
+            label: 'PCB Design',
+            color: '#1d4ed8',
             skills: [
                 ['Altium Designer', 'Schematic capture and board layout for the RF detector.', projects.rf],
-                ['Controller PCB Design', 'A custom board for the GRIP supervisory controller.', projects.grip],
+                [
+                    'Controller PCB Design',
+                    'A custom board for the GRIP supervisory controller.',
+                    projects.grip,
+                ],
                 ['Encoder boards', 'Absolute SPI encoder interfaces for joint feedback.', projects.grip],
-                ['RF PCB Design', 'Controlled-impedance microstrip for the two RF receiver paths.', projects.rf],
+                [
+                    'RF PCB Design',
+                    'Controlled-impedance microstrip for the two RF receiver paths.',
+                    projects.rf,
+                ],
                 ['PCB stack-up', 'Four-layer layout with a dedicated RF reference plane.', projects.rf],
                 ['Power distribution', 'Separate logic and motor power supplies for GRIP.', projects.grip],
             ],
         },
         hardware: {
-            label: 'Hardware Acceleration', color: '#6d28d9', point: [.66, -.03, .2],
+            label: 'Hardware Acceleration',
+            color: '#6d28d9',
             skills: [
-                ['FPGA & SystemVerilog', 'Pipelined datapaths and control logic for a DE2-115 accelerator.', projects.stereo],
-                ['Nios V & Avalon', 'Soft-core control and memory-mapped integration of the accelerator.', projects.rtl],
-                ['Stereo SAD', 'Block matching based on sums of absolute differences to estimate disparity.', projects.stereo],
-                ['SDRAM streaming', 'Frame buffering and parallel SAD strips for the stereo datapath.', projects.rtl],
-                ['Systolic arrays', 'Compared systolic and distributed MAC architectures for matrix multiplication.', projects.matrix],
-                ['Integer arithmetic', 'Benchmarked signed divider architectures for cycles, timing, and resources.', projects.divider],
-                ['RTL verification', 'Simulation checks for controller behavior and streaming results.', projects.rtl],
+                [
+                    'FPGA & SystemVerilog',
+                    'Pipelined datapaths and control logic for a DE2-115 accelerator.',
+                    projects.stereo,
+                ],
+                [
+                    'Nios V & Avalon',
+                    'Soft-core control and memory-mapped integration of the accelerator.',
+                    projects.rtl,
+                ],
+                [
+                    'Stereo SAD',
+                    'Block matching based on sums of absolute differences to estimate disparity.',
+                    projects.stereo,
+                ],
+                [
+                    'SDRAM streaming',
+                    'Frame buffering and parallel SAD strips for the stereo datapath.',
+                    projects.rtl,
+                ],
+                [
+                    'Systolic arrays',
+                    'Compared systolic and distributed MAC architectures for matrix multiplication.',
+                    projects.matrix,
+                ],
+                [
+                    'Integer arithmetic',
+                    'Benchmarked signed divider architectures for cycles, timing, and resources.',
+                    projects.divider,
+                ],
+                [
+                    'RTL verification',
+                    'Simulation checks for controller behavior and streaming results.',
+                    projects.rtl,
+                ],
             ],
         },
         analog: {
-            label: 'Analog Electronics', color: '#92400e', point: [-.65, .65, .2],
+            label: 'Analog Electronics',
+            color: '#92400e',
             skills: [
                 ['RF filters', 'Band-pass filtering for the 433 MHz and 915 MHz channels.', projects.rf],
                 ['Low-noise amplifiers', 'Band-specific gain stages ahead of the detector.', projects.rf],
@@ -102,42 +218,91 @@
             ],
         },
         vision: {
-            label: 'Computer Vision', color: '#0f6c63', point: [-.01, .69, -.23],
+            label: 'Computer Vision',
+            color: '#0f6c63',
             skills: [
-                ['YOLO detection', 'A YOLO11n prototype for detecting glove orientation on a conveyor.', projects.vision],
-                ['Dataset preparation', 'Dataset preparation and augmentation for glove image tasks.', projects.vision],
-                ['Keypoint estimation', 'Glove landmark prediction for the inspection pipeline.', projects.vision],
-                ['Visual inspection', 'Camera-based inspection with low-confidence samples routed for review.', projects.vision],
-                ['Edge inference', 'A prototype vision pipeline targeting Jetson Orin Nano.', projects.vision],
+                [
+                    'YOLO detection',
+                    'A YOLO11n prototype for detecting glove orientation on a conveyor.',
+                    projects.vision,
+                ],
+                [
+                    'Dataset preparation',
+                    'Dataset preparation and augmentation for glove image tasks.',
+                    projects.vision,
+                ],
+                [
+                    'Keypoint estimation',
+                    'Glove landmark prediction for the inspection pipeline.',
+                    projects.vision,
+                ],
+                [
+                    'Visual inspection',
+                    'Camera-based inspection with low-confidence samples routed for review.',
+                    projects.vision,
+                ],
+                [
+                    'Edge inference',
+                    'A prototype vision pipeline targeting Jetson Orin Nano.',
+                    projects.vision,
+                ],
                 ['Stereo depth', 'Disparity estimation from stereo image pairs on FPGA.', projects.stereo],
             ],
         },
         software: {
-            label: 'Software & Data', color: '#a21caf', point: [.69, .63, -.1],
+            label: 'Software & Data',
+            color: '#a21caf',
             skills: [
-                ['Python data tools', 'A Python workflow for calculating semester and cumulative GPAs.', projects.grades],
-                ['Flask applications', 'A Flask backend serving the Department Predictor model.', projects.predictor],
-                ['Neural networks', 'An experimental feedforward model trained on historical GPA data.', projects.predictor],
-                ['PySide6 & PyQtGraph', 'A desktop dashboard for commissioning and live GRIP telemetry.', projects.grip],
-                ['Map visualization', 'Mapped the approximate geographic locations of traceroute hops.', projects.routes],
-                ['RSS automation', 'Aggregated RSS feeds into structured email summaries.', projects.automation],
+                [
+                    'Python data tools',
+                    'A Python workflow for calculating semester and cumulative GPAs.',
+                    projects.grades,
+                ],
+                [
+                    'Flask applications',
+                    'A Flask backend serving the Department Predictor model.',
+                    projects.predictor,
+                ],
+                [
+                    'Neural networks',
+                    'An experimental feedforward model trained on historical GPA data.',
+                    projects.predictor,
+                ],
+                [
+                    'PySide6 & PyQtGraph',
+                    'A desktop dashboard for commissioning and live GRIP telemetry.',
+                    projects.grip,
+                ],
+                [
+                    'Map visualization',
+                    'Mapped the approximate geographic locations of traceroute hops.',
+                    projects.routes,
+                ],
+                [
+                    'RSS automation',
+                    'Aggregated RSS feeds into structured email summaries.',
+                    projects.automation,
+                ],
             ],
         },
     };
 
     const topicKeywords = {
         robotics: /\b(robot(?:s|ic|ics)?|scara|ros\s*2|gazebo|kinematics|pick.and.place)\b/g,
-        control: /\b(pid|odrive|trajectory|feedback control|motor control|simulink|reinforcement learning)\b/g,
-        mechanical: /\b(cad|solidworks|fusion 360|enclosure|3d print(?:ing|ed)?|mechanical|linkage|pneumatic)\b/g,
+        control:
+            /\b(pid|odrive|trajectory|feedback control|motor control|simulink|reinforcement learning)\b/g,
+        mechanical:
+            /\b(cad|solidworks|fusion 360|enclosure|3d print(?:ing|ed)?|mechanical|linkage|pneumatic)\b/g,
         embedded: /\b(embedded|microcontroller|stm32\w*|arduino|esp32|esp.now|firmware|qspi|uart)\b/g,
         pcb: /\b(pcb|altium|kicad|stack.up|circuit board|layout|schematic capture)\b/g,
-        hardware: /\b(fpga|verilog|systemverilog|nios\s*v|accelerat\w*|avalon|rtl|systolic|integer (?:multiplier|divider))\b/g,
+        hardware:
+            /\b(fpga|verilog|systemverilog|nios\s*v|accelerat\w*|avalon|rtl|systolic|integer (?:multiplier|divider))\b/g,
         analog: /\b(analog|rf|radio|antenna|transmitter|receiver|transceiver|mhz|am modulation|impedance)\b/g,
         vision: /\b(computer vision|machine vision|yolo\w*|object detection|image processing|stereo depth|camera|inference)\b/g,
-        software: /\b(software|python|flask|javascript|typescript|html|jupyter notebook|dashboard|data|web app|database|api|rss|traceroute|neural network)\b/g,
+        software:
+            /\b(software|python|flask|javascript|typescript|html|jupyter notebook|dashboard|data|web app|database|api|rss|traceroute|neural network)\b/g,
     };
-    const corePositions = Object.values(topics).map(topic => topic.point);
-    const topicColors = Object.values(topics).map(topic => topic.color);
+    const topicColors = Object.values(topics).map((topic) => topic.color);
 
     function inferTopic(title, description, tags = [], language = '') {
         let best = null;
@@ -160,13 +325,19 @@
     const projectTopics = new Map();
     function addProject({ title, description, link, requested, tags, language }) {
         let group = requested
-            ? Object.entries(topics).find(([id, topic]) => [id, topic.label.toLowerCase()].includes(requested.toLowerCase()))?.[1]
+            ? Object.entries(topics).find(([id, topic]) =>
+                  [id, topic.label.toLowerCase()].includes(requested.toLowerCase()),
+              )?.[1]
             : inferTopic(title, description, tags, language);
         if (!group) {
             const label = requested || title;
             const key = label.toLowerCase();
             if (!projectTopics.has(key)) {
-                projectTopics.set(key, { label, color: topicColors[projectTopics.size % topicColors.length], skills: [] });
+                projectTopics.set(key, {
+                    label,
+                    color: topicColors[projectTopics.size % topicColors.length],
+                    skills: [],
+                });
             }
             group = projectTopics.get(key);
         }
@@ -185,22 +356,25 @@
         if (!title || !link) return;
 
         const repos = card.dataset.githubRepo?.trim().toLowerCase() || githubRepo(link.href);
-        repos?.split(/\s+/).forEach(repo => listedRepos.add(repo));
+        repos?.split(/\s+/).forEach((repo) => listedRepos.add(repo));
         addProject({
             title,
-            description: card.querySelector('p')?.textContent.trim().replace(/\s+/g, ' ') || 'Featured portfolio project.',
+            description:
+                card.querySelector('p')?.textContent.trim().replace(/\s+/g, ' ') ||
+                'Featured portfolio project.',
             link: ['project', link.getAttribute('href')],
             requested: card.dataset.graphTopic?.trim(),
         });
     });
 
-    const repositoryTopics = new Map([
-        ['portfolio', 'software'],
-    ]);
+    const repositoryTopics = new Map([['portfolio', 'software']]);
     const repositories = JSON.parse(document.getElementById('github-projects')?.textContent || '[]');
     repositories.forEach((repo) => {
         if (listedRepos.has(githubRepo(repo.url))) return;
-        const title = repo.name.replace(/[-_]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim();
+        const title = repo.name
+            .replace(/[-_]+/g, ' ')
+            .replace(/([a-z])([A-Z])/g, '$1 $2')
+            .trim();
         addProject({
             title,
             description: repo.description || 'Public GitHub project.',
@@ -212,386 +386,431 @@
     });
 
     const allTopics = [...Object.values(topics), ...projectTopics.values()];
-    const topicsPerPage = corePositions.length;
-    const skillsPerPage = 8;
-    const groupEntries = group => [...(group.projects ?? []), ...group.skills];
-    const stage = graph.querySelector('.skills-graph-stage');
-    const canvas = stage.querySelector('canvas');
-    const context = canvas.getContext('2d');
-    const back = graph.querySelector('.skills-graph-back');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const status = graph.querySelector('[role="status"]');
-    const source = graph.querySelector('.skills-graph-source');
-    const pagination = graph.querySelector('.skills-graph-pagination');
-    const pageLabel = pagination.querySelector('[role="status"]');
-    const [previousPage, nextPage] = pagination.querySelectorAll('button');
-    const bridges = [
-        ['robotics', 'control'], ['robotics', 'mechanical'], ['robotics', 'embedded'],
-        ['control', 'embedded'], ['control', 'software'], ['embedded', 'pcb'], ['embedded', 'hardware'],
-        ['pcb', 'analog'], ['hardware', 'vision'], ['robotics', 'vision'], ['vision', 'software'],
+
+    const canvas = graph.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const info = graph.querySelector('[role=status]');
+    const search = graph.querySelector('input');
+    const source = graph.querySelector('a');
+    const expand = graph.querySelector('#expand');
+    const nodes = [],
+        edges = [],
+        projectNodes = new Map();
+    const colors = [
+        '#42e4c5',
+        '#b699ff',
+        '#ffb25c',
+        '#55caff',
+        '#91e66f',
+        '#ff739b',
+        '#f9df61',
+        '#698fff',
+        '#ed92ff',
     ];
-    const origin = [0, 0, 0];
-    const fullTurn = 2 * Math.PI;
-    const starfield = Array.from({ length: 126 }, (_, index) => {
-        const distance = .10 + .9 * Math.sqrt((index + .5) / 126);
-        const angle = index % 3 * fullTurn / 3 + distance * 5.2 + .48 * Math.sin(index * 12.99);
-        const point = [distance * Math.cos(angle), distance * Math.sin(angle) * .86, -.8 + .45 * Math.sin(index * 4.77)];
-        return { point, size: index % 13 === 0 ? 1.6 : .55 + index % 5 * .14 };
+    function node(name, type, x, y, description = '') {
+        const n = { name, type, x, y, description, vx: 0, vy: 0, links: new Set() };
+        nodes.push(n);
+        return n;
+    }
+    function connect(a, b) {
+        if (!a || !b || a.links.has(b)) return;
+        a.links.add(b);
+        b.links.add(a);
+        edges.push([a, b]);
+    }
+
+    const labels = {
+        'grip-project.html': 'GRIP',
+        'gp7-project.html': 'GP7',
+        'robotnik-project.html': 'Robotnik',
+        'rf-power-detector.html': 'RF Detector',
+        'am-transceiver-project.html': 'AM Transceiver',
+        'hw-accelerator-project.html': 'Stereo SAD',
+        'digital-arithmetic.html': 'Digital Arithmetic',
+        'firework-project.html': 'Firework Control',
+        'ecg-monitor.html': 'ECG Monitor',
+    };
+    const pages = new Map();
+    graph.ownerDocument.querySelectorAll('#projects .project').forEach((card) => {
+        const page = card.querySelector('.project-btn').getAttribute('href');
+        for (const repo of card.dataset.githubRepo.split(' ')) pages.set(repo.toLowerCase(), page);
     });
-    let overviewCamera = [0, 0];
-    let overviewPage = 0;
-    let skillPage = 0;
-    let activeTopic = null;
-    let activeNode = null;
-    let camera = [0, 0];
-    let gesture = null;
-    let suppressClick = false;
-    let nodes = [];
-    let edges = [];
-    let tracks = [];
-    let frame = 0;
-    let visible = false;
-    let hovered = false;
-    let motionTime = 0;
-    let lastMotionFrame = null;
-
-    function project(point, width, height, view) {
-        const [x, y, z] = point;
-        const [sinYaw, cosYaw, sinPitch, cosPitch, lift] = view;
-        const horizontal = x * cosYaw + z * sinYaw;
-        const turnedDepth = z * cosYaw - x * sinYaw;
-        const vertical = y * cosPitch - turnedDepth * sinPitch;
-        const depth = y * sinPitch + turnedDepth * cosPitch;
-        const scale = 4.1 / (4.1 - depth);
-        return [width * (.5 + horizontal * .46 * scale), height * (.5 + vertical * .47 * scale + lift), depth, scale];
-    }
-
-    function orbitPoint(track, angle) {
-        const [x, y, z] = track.center;
-        const across = track.radius * Math.cos(angle);
-        const rise = track.radius * Math.sin(angle);
-        return [
-            x + across * track.cosHeading - rise * track.cosTilt * track.sinHeading,
-            y + across * track.sinHeading + rise * track.cosTilt * track.cosHeading,
-            z + rise * track.sinTilt,
-        ];
-    }
-
-    function addTrack(center, radius, heading, tilt, color) {
-        const track = {
-            center, radius, color,
-            sinHeading: Math.sin(heading), cosHeading: Math.cos(heading),
-            sinTilt: Math.sin(tilt), cosTilt: Math.cos(tilt),
-        };
-        track.points = Array.from({ length: 48 }, (_, index) => orbitPoint(track, fullTurn * index / 48));
-        tracks.push(track);
-        return track;
-    }
-
-    function drawSky(width, height, view) {
-        context.fillStyle = '#758bbd';
-        starfield.forEach(({ point, size }) => {
-            const [x, y, depth, scale] = project(point, width, height, view);
-            const fade = Math.max(0, Math.min(1, x / (.12 * width), (width - x) / (.12 * width), y / (.12 * height), (height - y) / (.12 * height)));
-            context.globalAlpha = fade * Math.max(.1, .32 + depth * .12);
-            context.beginPath();
-            context.arc(x, y, size * scale, 0, fullTurn);
-            context.fill();
-        });
-
-        context.lineWidth = 1;
-        tracks.forEach(({ points, color, radius }) => {
-            context.strokeStyle = color;
-            context.globalAlpha = radius > .22 ? .28 : .20;
-            context.beginPath();
-            points.forEach((point, index) => {
-                const [x, y] = project(point, width, height, view);
-                if (index === 0) context.moveTo(x, y);
-                else context.lineTo(x, y);
-            });
-            context.closePath();
-            context.stroke();
-        });
-    }
-
-    function draw(timestamp) {
-        frame = 0;
-        const floating = !reducedMotion.matches && visible && !document.hidden && !activeTopic
-            && !hovered && !gesture && !stage.contains(document.activeElement);
-        if (floating && lastMotionFrame !== null) motionTime += Math.min(timestamp - lastMotionFrame, 50) / 1000;
-        lastMotionFrame = floating ? timestamp : null;
-
-        const time = activeTopic ? 0 : motionTime;
-        const yaw = camera[0] + .47 * Math.sin(time * .38);
-        const pitch = camera[1] + .20 * Math.sin(time * .49);
-        const view = [Math.sin(yaw), Math.cos(yaw), Math.sin(pitch), Math.cos(pitch), .022 * Math.sin(time * 1.1)];
-        const { clientWidth: width, clientHeight: height } = stage;
-        const dpr = window.devicePixelRatio || 1;
-        const pixelWidth = Math.round(width * dpr);
-        const pixelHeight = Math.round(height * dpr);
-        if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
-        if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
-        if (context) {
-            context.setTransform(dpr, 0, 0, dpr, 0, 0);
-            context.clearRect(0, 0, width, height);
+    function project(link, hub, title, description) {
+        const [label, url] = link;
+        const page =
+            pages.get(githubRepo(url)) || (url === projects.rtl[1] ? 'hw-accelerator-project.html' : url);
+        if (!projectNodes.has(page)) {
+            const name = labels[page] || title || label;
+            const n = node(name, 1, hub.x * 0.71 + 8, hub.y * 0.71 - 8);
+            n.url = page;
+            projectNodes.set(page, n);
         }
-
-        const positions = new Map();
-        nodes.forEach(({ element, point, orbit }) => {
-            const worldPoint = orbit ? orbitPoint(orbit.track, orbit.phase + time * orbit.speed) : point;
-            const [x, y, depth, scale] = project(worldPoint, width, height, view);
-            const nodeScale = Math.max(.82, Math.min(1.17, scale));
-            const paddingX = element.offsetWidth * nodeScale / 2 + 2;
-            const paddingY = element.offsetHeight * nodeScale / 2 + 2;
-            positions.set(point, [
-                Math.max(paddingX, Math.min(width - paddingX, x)),
-                Math.max(paddingY, Math.min(height - paddingY, y)),
-                depth,
-                nodeScale,
-            ]);
-        });
-        nodes.forEach(({ element, point, type }) => {
-            const [x, y, depth, scale] = positions.get(point);
-            element.style.setProperty('--node-x', `${x}px`);
-            element.style.setProperty('--node-y', `${y}px`);
-            element.style.setProperty('--depth-scale', scale);
-            element.style.setProperty('--node-depth', Math.max(.62, Math.min(1, .84 + depth * .18)));
-            element.style.setProperty('--depth-layer', (type === 'is-dot' ? 40 : 100) + Math.round(depth * 22));
-        });
-
-        if (context) {
-            drawSky(width, height, view);
-            context.setLineDash(activeTopic ? [] : [2, 5]);
-            edges.forEach(({ from, to, color, overviewBridge }) => {
-                const [x1, y1, z1] = positions.get(from);
-                const [x2, y2, z2] = positions.get(to);
-                context.beginPath();
-                context.strokeStyle = color;
-                context.globalAlpha = to === activeNode ? .82 : Math.max(.11, (overviewBridge ? .17 : .34) + (z1 + z2) * .08);
-                context.moveTo(x1, y1);
-                context.lineTo(x2, y2);
-                context.stroke();
-            });
-            context.setLineDash([]);
+        const n = projectNodes.get(page);
+        if (title) {
+            n.title = title;
+            n.description = description;
         }
-        if (floating) scheduleDraw();
+        return n;
     }
-
-    function scheduleDraw() {
-        if (!frame) frame = requestAnimationFrame(draw);
+    allTopics.forEach((group, i) => {
+        const angle = (([5, 4, 6, 3, 2, 0, 1, 8, 7][i] ?? i + 0.5) * Math.PI * 2) / 9;
+        const hub = node(group.label, 0, 290 * Math.cos(angle), 230 * Math.sin(angle));
+        for (const [title, description, link] of group.projects ?? [])
+            connect(hub, project(link, hub, title, description));
+        group.skills.forEach(([name, description, link], j) => {
+            const t = (j * 2 * Math.PI) / group.skills.length;
+            const skill = node(
+                name === 'Stereo SAD' ? 'SAD block matching' : name,
+                2,
+                hub.x + 65 * Math.cos(t),
+                hub.y + 65 * Math.sin(t),
+                description,
+            );
+            connect(hub, skill);
+            if (link) {
+                skill.url = link[1];
+                if (link !== projects.linkedin) connect(skill, project(link, hub));
+            }
+        });
+    });
+    for (const [page, names] of [
+        ['ecg-monitor.html', ['Altium Designer', 'PCB stack-up', 'Analog Electronics']],
+        ['firework-project.html', ['PCB Design']],
+        ['grip-project.html', ['Computer Vision']],
+        ['hw-accelerator-project.html', ['Computer Vision']],
+    ]) {
+        for (const name of names)
+            connect(
+                nodes.find((n) => n.name === name),
+                projectNodes.get(page),
+            );
     }
-
-    function beginView(group) {
-        nodes = [];
-        edges = [];
-        tracks = [];
-        activeTopic = group;
-        activeNode = null;
-        stage.replaceChildren(canvas);
-        stage.setAttribute('aria-label', group ? `3D graph of ${group.label} skills` : '3D skill topics and connections');
-        graph.classList.toggle('has-topic', Boolean(group));
-        back.hidden = !group;
-    }
-
-    function setDetails(text, project) {
-        status.textContent = text;
-        source.hidden = !project;
-        if (project) {
-            const [label, url] = project;
-            source.href = url;
-            source.textContent = `View ${label}`;
+    nodes
+        .filter((n) => n.type === 0)
+        .forEach((hub, i) => {
+            hub.color = colors[i % colors.length];
+            for (const skill of hub.links) if (skill.type === 2) skill.color = hub.color;
+        });
+    nodes.forEach((n, i) => {
+        n.phase = i * 2.4;
+        n.r = n.type === 2 ? 4 : 6 + Math.sqrt(n.links.size) * 1.65;
+        if (n.type === 1) {
+            n.band = [...new Set([...n.links].map((s) => s.color))];
+            n.color = n.band[0];
         }
-    }
-
-    function updatePagination(page, total, label) {
-        pagination.hidden = total < 2;
-        pageLabel.textContent = total < 2 ? '' : `${label} ${page + 1} / ${total}`;
-        previousPage.disabled = page === 0;
-        nextPage.disabled = page >= total - 1;
-    }
-
-    function makeNode(group, point, label, type, orbit = null) {
-        const element = document.createElement(type === 'is-center' ? 'span' : 'button');
-        element.className = `skills-graph-node ${type}`;
-        element.style.setProperty('--node-color', group.color);
-        if (type === 'is-center') {
-            element.setAttribute('aria-hidden', 'true');
-        } else {
-            element.type = 'button';
-            if (type === 'is-dot') {
-                element.tabIndex = -1;
-                element.title = label;
-                element.setAttribute('aria-label', label);
-            } else {
-                element.textContent = label;
+    });
+    let w,
+        h,
+        cx,
+        cy,
+        zoom,
+        focus,
+        hover,
+        drag,
+        heat = 0,
+        frame,
+        time = 0,
+        last = 0;
+    const motion = graph.querySelector('#motion');
+    let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function physics() {
+        for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            for (let j = i + 1; j < nodes.length; j++) {
+                const b = nodes[j],
+                    dx = b.x - a.x,
+                    dy = b.y - a.y,
+                    d = Math.hypot(dx, dy) || 1;
+                const f = (340 / (d * d + 24) + Math.max(0, 38 - d) * 0.15) / d;
+                a.vx -= dx * f;
+                a.vy -= dy * f;
+                b.vx += dx * f;
+                b.vy += dy * f;
             }
         }
-        nodes.push({ element, point, type, orbit });
-        stage.append(element);
-        return element;
-    }
-
-    function showOverview(returnFocus = null) {
-        beginView(null);
-        camera = [...overviewCamera];
-        setDetails('');
-        let target = null;
-
-        const visibleTopics = allTopics.slice(overviewPage * topicsPerPage, (overviewPage + 1) * topicsPerPage);
-        updatePagination(overviewPage, Math.ceil(allTopics.length / topicsPerPage), 'Topics');
-        visibleTopics.forEach((group, groupIndex) => {
-            const location = group.point ?? (visibleTopics.length === 1 ? origin : corePositions[groupIndex]);
-            const hub = makeNode(group, location, group.label, 'is-hub');
-            hub.addEventListener('click', () => showTopic(group));
-            if (group === returnFocus) target = hub;
-
-            const heading = Math.sin(groupIndex * 1.6) * .46;
-            const tilt = .68 + groupIndex % 3 * .20;
-            const rings = [
-                addTrack(location, .17, heading, tilt, group.color),
-                addTrack(location, .29, heading + .24, tilt + .11, group.color),
-            ];
-            const entries = groupEntries(group);
-            entries.forEach(([label], index) => {
-                const track = rings[index % 2];
-                const phase = fullTurn * index / entries.length + groupIndex * .61;
-                const speed = index % 2 ? .11 : .18;
-                makeNode(group, orbitPoint(track, phase), label, 'is-dot', { track, phase, speed })
-                    .addEventListener('click', () => showTopic(group, index));
-            });
-        });
-        if (overviewPage === 0) {
-            bridges.forEach(([from, to]) => edges.push({ from: topics[from].point, to: topics[to].point, color: '#7294bf', overviewBridge: true }));
+        for (const [a, b] of edges) {
+            const dx = b.x - a.x,
+                dy = b.y - a.y,
+                d = Math.hypot(dx, dy) || 1;
+            const f = ((d - (a.type === 0 ? 74 : 98)) * 0.026) / d;
+            a.vx += dx * f;
+            a.vy += dy * f;
+            b.vx -= dx * f;
+            b.vy -= dy * f;
         }
-        scheduleDraw();
-        target?.focus({ preventScroll: true });
-    }
-
-    function showTopic(group, initial = -1, page = Math.floor(Math.max(initial, 0) / skillsPerPage)) {
-        if (!activeTopic) overviewCamera = [...camera];
-        beginView(group);
-        camera = [0, 0];
-        const entries = groupEntries(group);
-        skillPage = page;
-        const first = page * skillsPerPage;
-        const visibleSkills = entries.slice(first, first + skillsPerPage);
-        const rowCount = Math.ceil(visibleSkills.length / 2);
-        updatePagination(page, Math.ceil(entries.length / skillsPerPage), 'Skills');
-        makeNode(group, origin, '', 'is-center');
-        addTrack(origin, .36, -.34, .80, group.color);
-        addTrack(origin, .67, .24, .95, group.color);
-
-        const skills = visibleSkills.map(([label], index) => {
-            const y = rowCount > 1 ? -.74 + Math.floor(index / 2) * 1.48 / (rowCount - 1) : 0;
-            const point = [index % 2 ? .58 : -.58, y, index % 2 ? .31 : -.2];
-            edges.push({ from: origin, to: point, color: group.color });
-            return makeNode(group, point, label, 'is-skill');
-        });
-
-        function select(index) {
-            activeNode = index < 0 ? null : edges[index].to;
-            skills.forEach((node, position) => node.setAttribute('aria-pressed', String(position === index)));
-            if (index < 0) {
-                setDetails(`${group.label} · Select a skill to see the project behind it.`);
-            } else {
-                const [label, description, project] = visibleSkills[index];
-                setDetails(`${label} · ${description}`, project);
+        for (const n of nodes) {
+            n.vx = (n.vx - n.x * 0.002) * 0.77;
+            n.vy = (n.vy - n.y * 0.0035) * 0.77;
+            if (n !== drag?.n) {
+                n.x += n.vx * heat;
+                n.y += n.vy * heat;
             }
-            scheduleDraw();
         }
-
-        skills.forEach((element, index) => element.addEventListener('click', () => select(index)));
-        const visibleIndex = initial < 0 ? -1 : initial - first;
-        select(visibleIndex);
-        skills[Math.max(visibleIndex, 0)].focus({ preventScroll: true });
+    }
+    function fit() {
+        const xs = nodes.map((n) => n.x),
+            ys = nodes.map((n) => n.y);
+        const x = Math.min(...xs),
+            y = Math.min(...ys),
+            dx = Math.max(...xs) - x,
+            dy = Math.max(...ys) - y;
+        zoom = Math.max(0.15, Math.min((w - 52) / dx, (h - 62) / dy));
+        cx = (w - dx * zoom) / 2 - x * zoom;
+        cy = (h - dy * zoom) / 2 - y * zoom;
+    }
+    const X = (n) => n.x * zoom + cx + Math.sin(time * 0.62 + n.phase) * 5;
+    const Y = (n) => n.y * zoom + cy + Math.cos(time * 0.48 + n.phase) * 5;
+    function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const active = hover || focus;
+        const near = (n) => !active || n === active || active.links.has(n);
+        let index = 0;
+        for (const [a, b] of edges) {
+            index++;
+            const lit = active === a || active === b;
+            const color = a.type === 1 ? b.color : a.type === 0 ? a.color : b.type === 0 ? b.color : a.color;
+            ctx.strokeStyle = color + (lit ? 'ee' : active ? '15' : '60');
+            ctx.lineWidth = lit ? 1.8 : 0.9;
+            ctx.beginPath();
+            ctx.moveTo(X(a), Y(a));
+            ctx.lineTo(X(b), Y(b));
+            ctx.stroke();
+            if (lit || (!active && index % 4 === 0)) {
+                const t = (time * 0.26 + index * 0.618) % 1;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.arc(X(a) + (X(b) - X(a)) * t, Y(a) + (Y(b) - Y(a)) * t, lit ? 2.6 : 1.55, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        const boxes = [];
+        for (const n of nodes) {
+            const r = Math.max(3, n.r * Math.sqrt(zoom));
+            ctx.globalAlpha = near(n) ? 1 : 0.21;
+            if (n.type === 0) {
+                ctx.fillStyle = n.color + '24';
+                ctx.beginPath();
+                ctx.arc(X(n), Y(n), r + 6 + 3 * Math.sin(time * 1.6 + n.phase), 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.beginPath();
+            ctx.arc(X(n), Y(n), r, 0, Math.PI * 2);
+            ctx.fillStyle = n.band ? '#171c27' : n.color;
+            ctx.fill();
+            if (n.band)
+                n.band.forEach((color, i) => {
+                    const step = (2 * Math.PI) / n.band.length;
+                    ctx.beginPath();
+                    ctx.arc(X(n), Y(n), r, i * step, (i + 1) * step);
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                });
+            if (n === active) {
+                ctx.beginPath();
+                ctx.arc(X(n), Y(n), r + 4, 0, Math.PI * 2);
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+            boxes.push([X(n) - r, Y(n) - r, X(n) + r, Y(n) + r]);
+        }
+        ctx.globalAlpha = 1;
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#171c27';
+        const priority = (n) => (n === active ? -2 : active && near(n) ? -1 : n.type);
+        for (const n of [...nodes].sort((a, b) => priority(a) - priority(b))) {
+            if (
+                X(n) < 0 ||
+                X(n) > w ||
+                Y(n) < 0 ||
+                Y(n) > h ||
+                !near(n) ||
+                (!active && n.type === 2 && zoom < 0.86)
+            )
+                continue;
+            ctx.font = n.type === 2 ? '12px system-ui' : '600 13px system-ui';
+            const half = ctx.measureText(n.name).width / 2 + 4,
+                x = Math.max(half, Math.min(w - half, X(n)));
+            const r = Math.max(3, n.r * Math.sqrt(zoom));
+            for (const y of [Y(n) + r + 15, Y(n) - r - 6]) {
+                if (
+                    n !== active &&
+                    boxes.some(
+                        ([l, t, right, b]) => x + half > l && x - half < right && y + 4 > t && y - 12 < b,
+                    )
+                )
+                    continue;
+                ctx.fillStyle = n.type === 0 ? n.color : n.type === 2 ? '#c3cce0' : '#f4f5ff';
+                ctx.strokeText(n.name, x, y);
+                ctx.fillText(n.name, x, y);
+                boxes.push([x - half, y - 12, x + half, y + 4]);
+                break;
+            }
+        }
     }
 
-    function changePage(offset) {
-        if (activeTopic) {
-            showTopic(activeTopic, -1, skillPage + offset);
+    const list = graph.querySelector('datalist');
+    for (const n of nodes) list.append(new Option(n.name, n.name));
+    function update() {
+        const n = hover || focus;
+        info.textContent = n
+            ? n.name + ' ? ' + (n.description || [...n.links].map((a) => a.name).join(', '))
+            : '? Fields    ? Projects    ? Skills   /   Select a node to explore connections';
+        source.hidden = !focus?.url;
+        if (focus?.url) {
+            source.href = focus.url;
+            source.textContent = focus.type === 1 ? 'View project' : 'Source';
+        }
+        draw();
+    }
+    let visible = true;
+    function tick(now) {
+        frame = null;
+        if (playing && last) time += Math.min(50, now - last) / 1000;
+        last = now;
+        if (heat > 0.015) {
+            physics();
+            heat *= 0.96;
+        }
+        draw();
+        if (visible && (playing || heat > 0.015)) frame = requestAnimationFrame(tick);
+    }
+    function animate() {
+        motion.textContent = playing ? 'Pause' : 'Play';
+        if (visible && !frame) {
+            last = 0;
+            frame = requestAnimationFrame(tick);
+        }
+    }
+    motion.onclick = () => {
+        playing = !playing;
+        animate();
+    };
+    function resize() {
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
+        const ratio = devicePixelRatio;
+        canvas.width = w * ratio;
+        canvas.height = h * ratio;
+        ctx.scale(ratio, ratio);
+        fit();
+        update();
+    }
+    function hit(e) {
+        return nodes.find(
+            (n) => Math.hypot(X(n) - e.offsetX, Y(n) - e.offsetY) < Math.max(11, n.r * Math.sqrt(zoom) + 3),
+        );
+    }
+    function scale(f, x = w / 2, y = h / 2) {
+        const next = Math.min(6, Math.max(0.12, zoom * f));
+        cx = x + ((cx - x) * next) / zoom;
+        cy = y + ((cy - y) * next) / zoom;
+        zoom = next;
+        draw();
+    }
+    canvas.onwheel = (e) => {
+        if (!graph.classList.contains('expanded') && !e.ctrlKey) return;
+        e.preventDefault();
+        scale(Math.exp(-e.deltaY * 0.0015), e.offsetX, e.offsetY);
+    };
+    canvas.onpointerdown = (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        drag = { n: hit(e), x: e.offsetX, y: e.offsetY, moved: false };
+    };
+    canvas.onpointermove = (e) => {
+        if (!drag) {
+            hover = hit(e);
+            canvas.style.cursor = hover ? 'pointer' : 'grab';
+            update();
+            return;
+        }
+        const dx = e.offsetX - drag.x,
+            dy = e.offsetY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) < 3) return;
+        drag.moved = true;
+        drag.x = e.offsetX;
+        drag.y = e.offsetY;
+        if (drag.n) {
+            drag.n.x += dx / zoom;
+            drag.n.y += dy / zoom;
+            heat = 0.6;
+            animate();
         } else {
-            overviewPage += offset;
-            showOverview();
-            stage.querySelector('.is-hub')?.focus({ preventScroll: true });
+            cx += dx;
+            cy += dy;
+            draw();
         }
-    }
-
-    previousPage.addEventListener('click', () => changePage(-1));
-    nextPage.addEventListener('click', () => changePage(1));
-
-    function rotate(deltaX, deltaY) {
-        camera[0] += deltaX;
-        camera[1] = Math.max(-1.2, Math.min(1.2, camera[1] + deltaY));
-        scheduleDraw();
-    }
-
-    stage.addEventListener('pointerenter', (event) => {
-        if (event.pointerType !== 'touch') hovered = true;
-        scheduleDraw();
-    });
-    stage.addEventListener('pointerleave', (event) => {
-        if (event.pointerType !== 'touch') hovered = false;
-        scheduleDraw();
-    });
-    stage.addEventListener('focusin', scheduleDraw);
-    stage.addEventListener('focusout', scheduleDraw);
-
-    stage.addEventListener('pointerdown', (event) => {
-        if (event.button !== 0 || !event.isPrimary) return;
-        suppressClick = false;
-        gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
-        scheduleDraw();
-    });
-
-    stage.addEventListener('pointermove', (event) => {
-        if (gesture?.id !== event.pointerId) return;
-        const x = event.clientX - gesture.x;
-        const y = event.clientY - gesture.y;
-        if (!gesture.dragging) {
-            if (Math.hypot(x, y) < 6) return;
-            gesture.dragging = true;
-            suppressClick = true;
-            stage.setPointerCapture(event.pointerId);
-            stage.classList.add('is-dragging');
+    };
+    canvas.onpointerup = () => {
+        if (drag && !drag.moved) {
+            focus = focus === drag.n ? null : drag.n;
+            search.value = '';
         }
-        rotate(x * .012, y * .012);
-        gesture.x = event.clientX;
-        gesture.y = event.clientY;
-    });
-
-    function finishGesture(event) {
-        if (gesture?.id !== event.pointerId) return;
-        gesture = null;
-        stage.classList.remove('is-dragging');
-        scheduleDraw();
+        drag = null;
+        hover = null;
+        update();
+    };
+    canvas.onpointercancel = () => {
+        drag = null;
+    };
+    canvas.onpointerleave = () => {
+        hover = null;
+        update();
+    };
+    function reset() {
+        focus = hover = null;
+        search.value = '';
+        fit();
+        update();
     }
+    search.oninput = () => {
+        const q = search.value.trim().toLowerCase();
+        if (!q) return reset();
+        focus =
+            nodes.find((n) => n.name.toLowerCase() === q) ||
+            nodes.find((n) => (n.name + ' ' + (n.title || '')).toLowerCase().includes(q));
+        if (focus) {
+            zoom = Math.max(zoom, 1.15);
+            cx = w / 2 - focus.x * zoom;
+            cy = h / 2 - focus.y * zoom;
+        }
+        update();
+        if (!focus) info.textContent = 'No matching skill or project';
+    };
 
-    stage.addEventListener('pointerup', finishGesture);
-    stage.addEventListener('pointercancel', finishGesture);
-    stage.addEventListener('lostpointercapture', finishGesture);
-    stage.addEventListener('click', (event) => {
-        if (suppressClick && event.detail) event.stopImmediatePropagation();
-    }, { capture: true });
-
-    const arrowRotation = { ArrowLeft: [-.18, 0], ArrowRight: [.18, 0], ArrowUp: [0, -.18], ArrowDown: [0, .18] };
-    stage.addEventListener('keydown', (event) => {
-        if (!Object.hasOwn(arrowRotation, event.key)) return;
-        event.preventDefault();
-        rotate(...arrowRotation[event.key]);
+    graph.querySelector('#zoomIn').onclick = () => scale(1.3);
+    graph.querySelector('#zoomOut').onclick = () => scale(1 / 1.3);
+    graph.querySelector('#fit').onclick = reset;
+    function toggleSize() {
+        const expanded = graph.classList.toggle('expanded');
+        expand.textContent = expanded ? 'Close' : 'Expand';
+        expand.setAttribute('aria-expanded', String(expanded));
+    }
+    expand.onclick = toggleSize;
+    graph.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (graph.classList.contains('expanded')) toggleSize();
+            else reset();
+        }
+        if (e.target !== canvas) return;
+        const direction = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+        if (direction) {
+            e.preventDefault();
+            hover = null;
+            search.value = nodes[(nodes.indexOf(focus) + direction + nodes.length) % nodes.length].name;
+            search.oninput();
+        }
+        if (e.key === 'Enter' && focus?.url) source.click();
     });
-
-    back.addEventListener('click', () => showOverview(activeTopic));
-    reducedMotion.addEventListener('change', scheduleDraw);
-    document.addEventListener('visibilitychange', scheduleDraw);
-    graph.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && activeTopic) showOverview(activeTopic);
-    });
-
+    for (let i = 0; i < 240; i++) physics();
     graph.hidden = false;
-    showOverview();
-    new ResizeObserver(scheduleDraw).observe(stage);
+    new ResizeObserver(resize).observe(canvas);
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
-        scheduleDraw();
-    }).observe(stage);
+        if (visible) animate();
+    }).observe(graph);
+    resize();
+    animate();
 })();

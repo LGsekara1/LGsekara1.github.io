@@ -308,197 +308,6 @@ nav a:hover{
     transform: translateX(-50%);
 }
 
-.skills-graph {
-    width: min(calc(100% + 48px), 660px);
-    color: #0f172a;
-}
-
-.skills-graph-stage {
-    position: relative;
-    isolation: isolate;
-    height: clamp(200px, 34svh, 400px);
-    background:
-        radial-gradient(ellipse 50% 48% at 49% 51%, rgb(218 231 255 / 58%), transparent 100%),
-        radial-gradient(ellipse 34% 42% at 69% 48%, rgb(233 223 253 / 45%), transparent 100%);
-    touch-action: pan-y;
-    cursor: grab;
-    user-select: none;
-}
-
-.skills-graph-stage.is-dragging,
-.skills-graph-stage.is-dragging .skills-graph-node {
-    cursor: grabbing;
-}
-
-.skills-graph-stage canvas {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-}
-
-.skills-graph-node {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: var(--depth-layer);
-    width: max-content;
-    max-width: 31%;
-    padding: 4px 6px;
-    border: 0;
-    border-radius: 10px;
-    background: rgb(255 255 255 / 87%);
-    color: #17243a;
-    font: 600 clamp(.72rem, .9vw, .85rem) / 1.2 'Poppins', sans-serif;
-    box-shadow: 0 3px 10px rgb(30 64 175 / 9%);
-    cursor: pointer;
-    transform: translate(var(--node-x, 0px), var(--node-y, 0px)) translate(-50%, -50%) scale(var(--depth-scale, 1));
-}
-
-.skills-graph-node.is-hub {
-    padding-left: 17px;
-}
-
-.skills-graph-node.is-hub::before {
-    position: absolute;
-    top: 50%;
-    left: 5px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--node-color) 42%, white), var(--node-color) 72%);
-    box-shadow: 0 0 6px color-mix(in srgb, var(--node-color) 52%, transparent);
-    content: '';
-    transform: translateY(-50%);
-}
-
-.skills-graph-node.is-skill {
-    max-width: 44%;
-}
-
-.skills-graph-node.is-dot,
-.skills-graph-node.is-center {
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    box-shadow: none;
-}
-
-.skills-graph-node.is-dot::after,
-.skills-graph-node.is-center::after {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--node-color) 38%, white), var(--node-color) 72%);
-    box-shadow: 0 1px 4px color-mix(in srgb, var(--node-color) 36%, transparent);
-    opacity: var(--node-depth, 1);
-    content: '';
-}
-
-.skills-graph-node.is-center {
-    pointer-events: none;
-}
-
-.skills-graph-node.is-center::after {
-    width: 13px;
-    height: 13px;
-}
-
-.skills-graph-node:is(.is-hub, .is-skill):hover,
-.skills-graph-node[aria-pressed='true'] {
-    background: color-mix(in srgb, var(--node-color) 8%, #fff);
-}
-
-.skills-graph-node.is-dot:hover::after {
-    width: 9px;
-    height: 9px;
-    opacity: 1;
-}
-
-.skills-graph :is(button, a, .skills-graph-stage):focus-visible {
-    outline: 2px solid #2563eb;
-    outline-offset: 2px;
-}
-
-.skills-graph-node:focus-visible {
-    z-index: 200;
-}
-
-.skills-graph-stage:focus-visible {
-    outline-offset: -2px;
-}
-
-.skills-graph-details {
-    display: none;
-    align-content: center;
-    gap: 4px 12px;
-    min-height: 29px;
-    padding: 0 12px;
-    color: #475569;
-    font-size: .73rem;
-    line-height: 1.4;
-}
-
-.skills-graph.has-topic .skills-graph-details {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    text-align: left;
-}
-
-.skills-graph-source {
-    grid-column: 1;
-    justify-self: start;
-    color: #1d4ed8;
-    text-underline-offset: 2px;
-}
-
-.skills-graph-back {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: start;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: #1d4ed8;
-    font: inherit;
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
-.skills-graph-pagination:not([hidden]) {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin-top: 5px;
-    color: #475569;
-    font-size: .73rem;
-}
-
-.skills-graph-pagination button {
-    min-width: 28px;
-    min-height: 28px;
-    border: 0;
-    border-radius: 6px;
-    background: #f1f6ff;
-    color: #1d4ed8;
-    font: inherit;
-    cursor: pointer;
-}
-
-.skills-graph-pagination button:disabled {
-    opacity: .48;
-    cursor: default;
-}
-
 .home-page #projects {
     padding-block-start: clamp(36px, 6svh, 64px);
 }
@@ -1368,9 +1177,7 @@ nav a.active{
         margin-block-start: clamp(10px, 2.4svh, 22px);
     }
 
-    .skills-graph-stage {
-        height: clamp(180px, 29svh, 245px);
-    }
+
 
     .hero-left .button {
         grid-area: cv;
@@ -1385,11 +1192,7 @@ nav a.active{
     }
 }
 
-@media (max-width: 420px) and (max-height: 700px) {
-    .skills-graph-stage {
-        height: 182px;
-    }
-}
+
 
 /* Project page styles */
 
