@@ -1,0 +1,41 @@
+---
+import '../styles/styles.css';
+interface Props {
+    title: string;
+    home?: boolean;
+}
+const { title, home = false } = Astro.props;
+const links = home
+    ? ['Projects', 'About', 'Education', 'Skills', 'Experience', 'Contact']
+    : ['About', 'Education', 'Projects', 'Skills', 'Experience', 'Contact'];
+---
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <slot name="head" />
+</head>
+<body class:list={[home && 'home-page']}>
+    <header class:list={[home && 'home-header']}>
+        {!home && <div class="logo"><a href="index.html" class="logo-link">LG</a></div>}
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="siteNav" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        {home && <a href="#home" class="logo logo-link" aria-label="Home">LG</a>}
+        <nav id="siteNav" aria-label="Main navigation">
+            {links.map(label => (
+                <a href={(home ? '' : 'index.html') + '#' + label.toLowerCase()}
+                   class:list={[!home && label === 'Projects' && 'active']}>{label}</a>
+            ))}
+        </nav>
+    </header>
+    <slot />
+    <footer><p>© 2026 Lakindu Gunasekara</p></footer>
+    <button id="topButton" aria-label="Back to top">↑</button>
+    <script src="../scripts/script.js"></script>
+</body>
+</html>

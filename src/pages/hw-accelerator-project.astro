@@ -1,45 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hardware Accelerator for Stereo Block Matching | Lakindu Gunasekara</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-</head>
-
-<body>
-
-<header>
-    <div class="logo">
-        <a href="index.html" class="logo-link">LG</a>
-    </div>
-
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
-
-    <nav id="siteNav">
-        <a href="index.html#about">About</a>
-        <a href="index.html#education">Education</a>
-        <a href="index.html#projects" class="active">Projects</a>
-        <a href="index.html#skills">Skills</a>
-        <a href="index.html#experience">Experience</a>
-        <a href="index.html#contact">Contact</a>
-    </nav>
-</header>
-
-<section class="project-detail-section">
-    <!-- Breadcrumb Link -->
-    <p class="breadcrumb-container">
-        <a href="index.html#projects" class="breadcrumb-link">← Back to Projects</a>
-    </p>
-
-    <h2>Hardware Accelerator for Stereo Block Matching</h2>
+---
+import RepositoryLink from '../components/RepositoryLink.astro';
+import ProjectLayout from '../layouts/ProjectLayout.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+---
+<ProjectLayout title="Hardware Accelerator for Stereo Block Matching" heading="Hardware Accelerator for Stereo Block Matching">
 
     <div class="about-content project-overview">
         <div class="about-text">
@@ -57,29 +21,12 @@
                 The offset with the lowest score wins.
             </p>
             <div class="project-action-buttons">
-                <a href="https://github.com/LGsekara1/HW_Accelerator/tree/main/SAD/niosv-stereo-block-matching-accelerator"
-                   target="_blank" rel="noopener"
-                   class="github-icon-link"
-                   title="Stereo accelerator source on GitHub"
-                   aria-label="View the Nios V stereo accelerator on GitHub">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                    <span class="icon-label">Repo</span>
-                </a>
+                <RepositoryLink href="https://github.com/LGsekara1/HW_Accelerator/tree/main/SAD/niosv-stereo-block-matching-accelerator" caption="Repo" label="View the Nios V stereo accelerator on GitHub" />
             </div>
         </div>
 
         <div class="about-image">
-            <div class="video-container">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/-eyTkn_n3FA"
-                    title="Hardware Accelerator for Stereo Block Matching – Project Summary"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                </iframe>
-            </div>
+            <VideoEmbed id="-eyTkn_n3FA" title="Hardware Accelerator for Stereo Block Matching – Project Summary" />
         </div>
     </div>
 
@@ -101,7 +48,7 @@
     </p>
     <figure class="sad-figure grid-margin">
         <a href="media/HW%20accelerator/system.png">
-            <img src="media/HW%20accelerator/system.png" width="1067" height="602"
+            <img src="media/HW%20accelerator/system.png" width="1522" height="548"
                  alt="Avalon-MM connections from Nios V to the SAD control registers and from both devices to shared frame memory">
         </a>
         <figcaption>The control interface and the image data path use separate Avalon-MM connections.</figcaption>
@@ -116,7 +63,7 @@
     </p>
     <figure class="sad-figure grid-margin">
         <a href="media/HW%20accelerator/accelerator_archi.jpeg">
-            <img src="media/HW%20accelerator/accelerator_archi.jpeg" width="1098" height="531" loading="lazy"
+            <img src="media/HW%20accelerator/accelerator_archi.jpeg" width="1600" height="1018" loading="lazy"
                  alt="Buffered stereo rows feed parallel SAD engines for offsets from 0 to 31 pixels and a minimum-cost selector">
         </a>
         <figcaption>In this 32-lane configuration, each engine tests one horizontal offset using an 11 &times; 11 pixel window.</figcaption>
@@ -130,19 +77,9 @@
         and result transfer so the cost of each stage is visible.
     </p>
     <figure class="sad-figure">
-        <a href="media/HW%20accelerator/Picture1.jpg">
+        <a href="media/HW%20accelerator/benchmark_results.jpg">
             <img src="media/HW%20accelerator/benchmark_results.jpg" width="1280" height="266"
                  alt="Stereo image pair and disparity maps with median timings for Python, Nios V4, SAD1 FPGA and SAD2 FPGA">
         </a>
     </figure>
-</section>
-
-<footer>
-    <p>© 2026 Lakindu Gunasekara</p>
-</footer>
-
-<button id="topButton" aria-label="Back to top">↑</button>
-
-<script src="script.js"></script>
-</body>
-</html>
+</ProjectLayout>

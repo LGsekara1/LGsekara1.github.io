@@ -1,0 +1,12 @@
+---
+import type { Project } from '../data/projects';
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<div class="project" data-github-repo={project.repo}>
+    <h3>{project.title}{project.phases && ' – Phase ' + project.phases.length}</h3>
+    <span class={'project-badge badge-' + project.status.toLowerCase()}>{project.status}</span>
+    <p>{project.description}</p>
+    <img src={project.image} alt={project.title}>
+    <a href={project.slug + '.html'} class="button project-btn">View Project Details →</a>
+</div>

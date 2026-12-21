@@ -1,3 +1,7 @@
+/* Keep the existing reset and isolate Tailwind utilities from portfolio class names. */
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw);
+
 /* ==============================
    Global
 ================================ */
@@ -1592,10 +1596,6 @@ nav a.active{
     margin-top: 20px;
 }
 
-.project-overview .video-container {
-    width: 100%;
-}
-
 .rf-figure a,
 .rf-figure img,
 .sad-figure a,
@@ -1629,32 +1629,6 @@ nav a.active{
 
 .video-caption {
     margin-bottom: 15px;
-}
-
-.video-container {
-    position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
-    overflow: hidden;
-    border-radius: 12px;
-}
-
-.video-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-.video-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #e2e8f0;
-    color: #475569;
-    font-weight: 500;
 }
 
 /* GitHub Icon Link */

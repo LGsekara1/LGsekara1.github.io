@@ -1,45 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Industrial Glove Inspection Robot (GRIP) | Lakindu Gunasekara</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-
-<body>
-
-<header>
-    <div class="logo">
-        <a href="index.html" class="logo-link">LG</a>
-    </div>
-
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
-
-    <nav id="siteNav">
-        <a href="index.html#about">About</a>
-        <a href="index.html#education">Education</a>
-        <a href="index.html#projects" class="active">Projects</a>
-        <a href="index.html#skills">Skills</a>
-        <a href="index.html#experience">Experience</a>
-        <a href="index.html#contact">Contact</a>
-    </nav>
-</header>
-
-<section class="project-detail-section">
-    <!-- Breadcrumb Link -->
-    <p class="breadcrumb-container">
-        <a href="index.html#projects" class="breadcrumb-link">← Back to Projects</a>
-    </p>
-
-    <h2>Glove Rejection and Inspection Process (GRIP)</h2>
+---
+import RepositoryLink from '../components/RepositoryLink.astro';
+import ProjectLayout from '../layouts/ProjectLayout.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import { grip } from '../data/projects';
+---
+<ProjectLayout title="Industrial Glove Inspection Robot (GRIP)" heading="Glove Rejection and Inspection Process (GRIP)">
 
     <!-- Overview & Auto Carousel -->
     <div class="about-content project-overview">
@@ -48,14 +13,7 @@
                 GRIP is an automated industrial inspection and pick-and-place robotic platform built around a high-speed five-bar parallel SCARA manipulator. Designed for high-throughput production lines, the system combines machine vision, high-speed conveyor timing, multi-axis motion control, and pneumatic end-effector manipulation to inspect, categorize, and reject defective industrial gloves in real time.
             </p>
             <div class="project-action-buttons">
-                <a href="https://github.com/LGsekara1/Glove_Rejection_and_Inspection_Process_-GRIP-.git" 
-                   target="_blank" 
-                   class="github-icon-link" 
-                   aria-label="GitHub Repository">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                </a>
+                <RepositoryLink href="https://github.com/LGsekara1/Glove_Rejection_and_Inspection_Process_-GRIP-.git" />
             </div>
         </div>
 
@@ -69,9 +27,7 @@
                     <img src="media/GRIP/display.jpeg" alt="display">
                     <img src="media/GRIP/conveyor.jpeg" alt="conveyor">
                     <img src="media/GRIP/onsite.jpeg" alt="onsite">
-                    
 
-                    
                 </div>
                 <div class="carousel-dots" id="carouselDots"></div>
             </div>
@@ -82,25 +38,19 @@
     <div class="roadmap-card">
         <h3>🗺️ Development Roadmap & Status</h3>
         <div class="roadmap-grid">
-            <div class="roadmap-row">
-                <span class="phase-title">Phase 1 – PoC for robotic actuation</span>
-                <span class="status-badge status-completed">Completed</span>
-            </div>
-            <div class="roadmap-row">
-                <span class="phase-title">Phase 2 – PoC for the computer vision pipeline</span>
-                <span class="status-badge status-completed">Completed</span>
-            </div>
-            <div class="roadmap-row">
-                <span class="phase-title">Phase 3 – Prototype deployed</span>
-                <span class="status-badge status-completed">Completed</span>
-            </div>
-            <div class="roadmap-row">
-                <span class="phase-title">Phase 4 – MVP development</span>
-                <span class="status-badge status-progress">Ongoing</span>
-            </div>
+            {grip.phases?.map((phase, index, phases) => {
+                const ongoing = grip.status === 'Ongoing' && index === phases.length - 1;
+                return (
+                    <div class="roadmap-row">
+                        <span class="phase-title">Phase {index + 1} – {phase}</span>
+                        <span class:list={['status-badge', ongoing ? 'status-progress' : 'status-completed']}>
+                            {ongoing ? 'Ongoing' : 'Completed'}
+                        </span>
+                    </div>
+                );
+            })}
         </div>
     </div>
-
 
     <!-- Highlighted Multidisciplinary Intersection Card -->
     <div class="contribution-card" style="background: #f0fdf4; border-left-color: #16a34a; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.08);">
@@ -166,41 +116,13 @@
         <div class="project card-reset">
             <h3>Pick and Place Demo</h3>
             <p class="video-caption">Live demonstration showing rapid Cartesian pick-and-place tracking and execution in action.</p>
-            <div class="video-container">
-                <iframe 
-                    src="https://www.youtube-nocookie.com/embed/U05_nElvPWY?origin=http%3A%2F%2Flocalhost%3A8000" 
-                    title="Pick and Place Demo" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                </iframe>
-            </div>
+            <VideoEmbed id="U05_nElvPWY" title="Pick and Place Demo" />
         </div>
 
         <div class="project card-reset">
             <h3>Phase 1 deployment</h3>
             <p class="video-caption">Phase 1 deployment at a real time industrial site.</p>
-            <div class="video-container video-placeholder" aria-label="Additional video placeholder">
-                
-                <iframe 
-                    src="https://www.youtube-nocookie.com/embed/FH8zaiUZ0nw?origin=http%3A%2F%2Flocalhost%3A8000" 
-                    title="YouTube Shorts Demo" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                </iframe>
-
-            </div>
+            <VideoEmbed id="FH8zaiUZ0nw" title="YouTube Shorts Demo" />
         </div>
     </div>
-</section>
-
-<footer>
-    <p>© 2026 Lakindu Gunasekara</p>
-</footer>
-
-<button id="topButton" aria-label="Back to top">↑</button>
-
-<script src="script.js"></script>
-</body>
-</html>
+</ProjectLayout>

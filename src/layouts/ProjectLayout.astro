@@ -1,0 +1,15 @@
+---
+import Layout from './Layout.astro';
+interface Props { title: string; heading: string }
+const { title, heading } = Astro.props;
+---
+<Layout title={title + ' | Lakindu Gunasekara'}>
+    <slot name="head" slot="head" />
+    <section class="project-detail-section">
+        <p class="breadcrumb-container">
+            <a href="index.html#projects" class="breadcrumb-link">← Back to Projects</a>
+        </p>
+        <h2>{heading}</h2>
+        <slot />
+    </section>
+</Layout>

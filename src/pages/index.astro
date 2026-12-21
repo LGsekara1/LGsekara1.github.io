@@ -1,88 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SkillsGraph from '../components/SkillsGraph.astro';
+import { projects } from '../data/projects';
+import { publicRepositories } from '../data/github';
 
+const currentProjects = projects.filter(project => project.status === 'Ongoing');
+const repositories = await publicRepositories();
+---
+<Layout title="Lakindu Gunasekara | Electronics Engineer" home>
 
-<!DOCTYPE html>
-<html lang="en">
- 
-<head>
- 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
- 
-    <title>Lakindu Gunasekara | Electronics Engineer</title>
- 
-    <!-- The Pages workflow refreshes asset versions in the deployed copy. -->
-    <link rel="stylesheet" href="styles.css?v=a214b983ba7b">
- 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
- 
-</head>
- 
-<body class="home-page">
- 
-<header class="home-header">
-
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="siteNav" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
- 
-    <a href="#home" class="logo logo-link" aria-label="Home">LG</a>
-
-    <nav id="siteNav" aria-label="Main navigation">
- 
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
- 
-    </nav>
- 
-</header>
- 
 <section class="hero" id="home" aria-labelledby="hero-title">
- 
+
     <div class="hero-left">
- 
+
         <h1 id="hero-title">
- 
+
             LAKINDU<br>
             GUNASEKARA
- 
+
         </h1>
- 
+
         <h2>
- 
+
             Electronics & Telecommunication Engineer
- 
+
         </h2>
- 
+
         <p>
- 
+
             Embedded Systems • Robotics • PCB Design • Electronic Product Development
- 
+
         </p>
- 
+
         <a href="https://drive.google.com/drive/folders/1E2augCK-mO5qoK9UVnmKNEEAFYUyk8oM?usp=sharing" class="button">
             Download CV
         </a>
 
-        <div class="current-focus-card">
-            <div class="focus-header">
-                <span class="pulse-dot" aria-hidden="true"></span>
-                <h3>Currently Working On</h3>
+        {currentProjects.length > 0 && (
+            <div class="current-focus-card">
+                <div class="focus-header">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    <h3>Currently Working On</h3>
+                </div>
+                <ul class="focus-list">
+                    {currentProjects.map(project => (
+                        <li>
+                            <strong>{project.title}</strong>
+                            <p>{project.currentWork}</p>
+                        </li>
+                    ))}
+                </ul>
             </div>
-            <ul class="focus-list">
-                <li>
-                    <strong>Industrial Glove Inspection Robot (GRIP)</strong>
-                    <p>Phase 4 is underway. We’re developing the minimum viable product (MVP) after deploying the prototype.</p>
-                </li>
-            </ul>
-        </div>
+        )}
     </div>
 
     <div class="hero-visual">
@@ -90,21 +60,7 @@
             <img src="media/profile.webp" alt="Lakindu Gunasekara" width="864" height="1152">
         </div>
 
-        <div class="skills-graph" id="skillsGraph" role="region" aria-label="Explore engineering topics" hidden>
-            <div class="skills-graph-stage" role="group" tabindex="0" aria-label="3D skill topics and connections" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown">
-                <canvas aria-hidden="true"></canvas>
-            </div>
-            <div class="skills-graph-details">
-                <p role="status"></p>
-                <a class="skills-graph-source" hidden></a>
-                <button type="button" class="skills-graph-back" hidden>All topics</button>
-            </div>
-            <div class="skills-graph-pagination" role="group" aria-label="Graph pages" hidden>
-                <button type="button" aria-label="Previous page">←</button>
-                <span role="status"></span>
-                <button type="button" aria-label="Next page">→</button>
-            </div>
-        </div>
+        <SkillsGraph />
     </div>
 
 </section>
@@ -113,119 +69,10 @@
 
 <h2>Featured Projects</h2>
 
-
-
-<!-- Set data-graph-topic to override the topic, or data-github-repo to reuse a repository's card. -->
 <div class="projects">
-
-
-    <div class="project" data-github-repo="LGsekara1/HW_Accelerator">
-
-    <h3>Custom hardware accelerator for stereo block matching</h3>
-    <span class="project-badge badge-completed">Completed</span>
-    <p>A Nios V soft-core processor controls an FPGA accelerator that matches stereo images to estimate depth.</p>
-    <img src="media/HW accelerator/cover.jpg" alt = "Accelerator">
-    <!-- Link Button to Detail Page -->
-        <a href="hw-accelerator-project.html" class="button project-btn">
-            View Project Details →
-        </a>
+    {projects.map(project => <ProjectCard project={project} />)}
 </div>
-
-
-
-
-
-
-<div class="project" data-github-repo="LGsekara1/Glove_Rejection_and_Inspection_Process_-GRIP-">
-
-    <h3>Industrial Glove Inspection Robot (GRIP) – Phase 4</h3>
-    <span class="project-badge badge-ongoing">Ongoing</span>
-    <p>GRIP combines computer vision and robotic actuation to inspect gloves and remove defective ones from the production line.</p>
-    <img src="media/GRIP.jpeg" alt = "GRIP">
-    <!-- Link Button to Detail Page -->
-        <a href="grip-project.html" class="button project-btn">
-            View Project Details →
-        </a>
-</div>
-
-<div class="project" data-github-repo="LGsekara1/EDP_Firework_Control_Panel">
-
-    <h3>Remote Firework Control System</h3>
-    <span class="project-badge badge-completed">Completed</span>
-    <p>
-
-    Distributed ESP32 ignition system using ESP-NOW with custom PCB and wireless synchronization via mobile-app commands.
-
-    </p>
-    <img src="media/Detonators.jpeg" alt = "GRIP">
-
-
-    <a href="firework-project.html" class="button project-btn">
-            View Project Details →
-        </a>
-
-</div>
-
-<div class="project" data-github-repo="LGsekara1/Multi-channel-RF-level-detector">
-
-    <h3>RF Power Detector</h3>
-    <span class="project-badge badge-completed">Completed</span>
-    <p>
-
-    Dual-band RF detector operating at 433MHz and 915MHz with impedance matching and RF PCB layout.
-
-    </p>
-    <img src="media/RF_power.jpeg" alt = "GRIP">
-
-    <!-- Link Button to Detail Page -->
-        <a href="rf-power-detector.html" class="button project-btn">
-            View Project Details →
-        </a>
-
-</div>
-
-<div class="project" data-github-repo="LGsekara1/Robotnik">
-
-    <h3>Robotnik - Multipurpose Robot</h3>
-    <span class="project-badge badge-completed">Completed</span>
-    <p>
-
-    A robot designed for a competition that can follow lines and walls, pick and shoot balls and climb ramps.
-
-    </p>
-    <img src="media/Robotnik.jpeg" alt = "GRIP">
-
-
-    <!-- Link Button to Detail Page -->
-    <a href="robotnik-project.html" class="button project-btn">
-        View Project Details →
-    </a>
-
-</div>
-
-<div class="project" data-github-repo="LGsekara1/27MHz-Transmitter-Receiver">
-
-    <h3>27 MHz - Transmiter and Receiver</h3>
-    <span class="project-badge badge-completed">Completed</span>
-    <p>
-
-    A transmitter and receiver that uses AM at 27MHz using classic analog electronics.
-    </p>
-    <img src="media/27MHz_TX_RX.png" alt = "WalkieTalki">
-
-    <!-- Link Button to Detail Page -->
-    <a href="am-transceiver-project.html" class="button project-btn">
-        View Project Details →
-    </a>
-
-</div>
-
-
-</div>
-
-
 </section>
-
 
 <section id="experience">
 
@@ -235,16 +82,12 @@
 
     <div class="timeline">
 
-
-
-
         <div class="timeline-item">
             <h3>Technical Lead (Electronics) - Robonics</h3>
             <p>
                 Leads electronic designs in a startup, oriented in innovation and automation in mechatronic workflows.
             </p>
         </div>
-
 
         <div class="timeline-item">
             <h3>Electronic Club - Sri Lankan Robotics Challenge</h3>
@@ -253,14 +96,12 @@
             </p>
         </div>
 
-
         <div class="timeline-item">
             <h3>OREPA</h3>
             <p>
                 Engineering Mentor.
             </p>
         </div>
-
 
         <div class="timeline-item">
             <h3>SASIP Institute</h3>
@@ -271,10 +112,9 @@
 
     </div>
 
-
     <div class="experience-image">
 
-        <img src="media//Experience.jpeg" alt="Experience">
+        <img src="media/Experience.jpeg" alt="Experience">
 
     </div>
 
@@ -324,7 +164,6 @@
 
             </div>
 
-
             <div class="timeline-item">
 
                 <h3>Royal College Colombo</h3>
@@ -335,7 +174,6 @@
                 </p>
 
             </div>
-
 
             <div class="timeline-item">
 
@@ -350,7 +188,6 @@
 
         </div>
 
-
         <div class="transcript-button">
 
             <a href="https://drive.google.com/drive/folders/1qF40MkefS4u7FxWcPX7MiE-j_5nw0VQ8?usp=sharing" download>
@@ -358,7 +195,6 @@
             </a>
 
         </div>
-
 
     </div>
 
@@ -369,7 +205,6 @@
     <h2>Technical Skills</h2>
 
     <div class="skills-grid">
-
 
         <!-- Embedded Systems -->
         <div class="skill-card">
@@ -402,8 +237,6 @@
 
         </div>
 
-
-
         <!-- Hardware Development -->
         <div class="skill-card">
 
@@ -435,8 +268,6 @@
 
         </div>
 
-
-
         <!-- Robotics -->
         <div class="skill-card">
 
@@ -455,8 +286,6 @@
             </div>
 
         </div>
-
-
 
         <!-- CAD -->
         <div class="skill-card">
@@ -480,8 +309,6 @@
             </div>
 
         </div>
-
-
 
         <!-- Software -->
         <div class="skill-card">
@@ -514,69 +341,45 @@
 
         </div>
 
-
     </div>
 
 </section>
- 
- 
- 
 
- 
 <section id="contact">
- 
+
 <h2>Contact</h2>
- 
+
 <div class="contact">
- 
+
 <p>
- 
+
 📧Email : lg.sekara123@gmail.com
- 
+
 </p>
- 
- 
+
 <p>
- 
+
 GitHub:
 <a href="https://github.com/LGsekara1">
- 
+
 LGsekara1
- 
+
 </a>
- 
+
 </p>
- 
+
 <p>
- 
+
 LinkedIn:
 <a href="https://www.linkedin.com/in/lakindu-gunasekara-552a94264/">
 Lakindu Gunasekara
 </a>
- 
+
 </p>
- 
+
 </div>
- 
+
 </section>
- 
-<footer>
- 
-<p>
- 
-© 2026 Lakindu Gunasekara
- 
-</p>
- 
-</footer>
- 
-<button id="topButton" aria-label="Back to top">↑</button>
- 
-<script src="script.js?v=f9ddee6f00d2"></script>
-<script type="application/json" id="github-projects">[]</script>
-<script src="skills-graph.js?v=a1cc6bbf41be"></script>
- 
-</body>
- 
-</html>
- 
+
+<script type="application/json" id="github-projects" is:inline set:html={JSON.stringify(repositories).replaceAll('<', '\\u003c')}></script>
+</Layout>
