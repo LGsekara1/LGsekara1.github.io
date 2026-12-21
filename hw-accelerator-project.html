@@ -7,7 +7,7 @@
     <title>Hardware Accelerator for Stereo Block Matching | Lakindu Gunasekara</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -41,115 +41,100 @@
 
     <h2>Hardware Accelerator for Stereo Block Matching</h2>
 
-    <!-- Two Distinct GitHub Action Buttons with Tooltips/Labels -->
-        <div class="project-action-buttons">
-            <!-- Main Repository Link -->
-            <a href="https://github.com/LGsekara1/HW_Accelerator.git" 
-               target="_blank" 
-               class="github-icon-link" 
-               title="Project Repository"
-               aria-label="GitHub Repository">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                <span class="icon-label">Repo</span>
-            </a>
-
-            <!-- Reference Resources Repository Link -->
-            <a href="https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator.git" 
-               target="_blank" 
-               class="github-icon-link" 
-               title="Reference Resources"
-               aria-label="GitHub Resources">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                <span class="icon-label">Resources</span>
-            </a>
-        </div>
-    </div>
-
-
-
-    <!-- Overview & Auto Carousel
     <div class="about-content project-overview">
         <div class="about-text">
             <p>
-                An ongoing research and development initiative focused on offloading real-time depth estimation algorithms to custom digital hardware. The system explores pipelined coprocessor architectures to accelerate Sum of Absolute Differences (SAD) block matching computations for edge computer vision applications.
+                How far does an object shift between the left and right camera views?
+                This FPGA accelerator measures that shift, called <strong>disparity</strong>,
+                for each matching image region. A host PC uses the disparity map and
+                camera calibration to estimate depth.
+            </p>
+            <p>
+                On the <strong>DE2-115</strong> board, a Nios V soft-core processor
+                controls the accelerator. The FPGA compares blocks of grayscale pixels
+                at several horizontal offsets in parallel, using the
+                <strong>sum of absolute differences (SAD)</strong> to score each match.
+                The offset with the lowest score wins.
             </p>
             <div class="project-action-buttons">
-                <a href="https://github.com/LGsekara1/HW_Accelerator.git" 
-                   target="_blank" 
-                   class="github-icon-link" 
-                   aria-label="GitHub Repository">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+                <a href="https://github.com/LGsekara1/HW_Accelerator/tree/main/SAD/niosv-stereo-block-matching-accelerator"
+                   target="_blank" rel="noopener"
+                   class="github-icon-link"
+                   title="Stereo accelerator source on GitHub"
+                   aria-label="View the Nios V stereo accelerator on GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                     </svg>
+                    <span class="icon-label">Repo</span>
                 </a>
             </div>
         </div>
 
-        Carousel wrapped inside about-image container -->
-        <!-- <div class="about-image">
-            <div class="carousel-container">
-                <div class="carousel-slide" id="carouselSlide">
-                    <img src="media/about.jpeg" alt="Hardware Accelerator Abstract Overview 1">
-                    <img src="media/GRIP.jpeg" alt="Hardware Accelerator Abstract Overview 2">
-                </div>
-                <div class="carousel-dots" id="carouselDots"></div>
+        <div class="about-image">
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/-eyTkn_n3FA"
+                    title="Hardware Accelerator for Stereo Block Matching – Project Summary"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
             </div>
         </div>
-    </div> -->
-
-    <!-- Status Banner Card -->
-    <div class="contribution-card" style="background: #fffbebf8; border-left-color: #f59e0b; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.08);">
-        <h3 style="color: #d97706;">⏳ Active Project — More Details Coming Soon</h3>
-        <p style="color: #451a03; font-size: 0.95rem; margin-bottom: 0;">
-            This project is currently under active development and optimization. Hardware schematics, RTL benchmarks, resource utilization metrics, and full validation results will be uploaded once initial FPGA physical testing is complete.
-        </p>
     </div>
 
-    <!-- Highlighted Individual Contribution Card -->
-    <!-- <div class="contribution-card">
-        <h3>🎯 Individual Contribution & Scope</h3>
+    <div class="contribution-card">
+        <h3>Individual Contribution</h3>
         <ul>
-            <li><strong>RTL Accelerator Architecture:</strong> Designing parallel computation pipelines for high-throughput cost calculation.</li>
-            <li><strong>System Interconnect Integration:</strong> Interfacing accelerator IP blocks with soft-core processor buses.</li>
-            <li><strong>Verification & Simulation:</strong> Building HDL testbenches to validate algorithm logic against reference models.</li>
+            <li>Led the project team and integrated the Nios V processor and SAD accelerator in Platform Designer.</li>
+            <li>Configured the SRAM and SDRAM address maps for the processor and accelerator.</li>
+            <li>Tested the accelerator IP across multiple benchmarks using the Nios V soft-core processor.</li>
         </ul>
-    </div> -->
+    </div>
 
-    <!-- Technical Specs -->
-    <!-- <h3 class="section-subtitle">Abstract Overview</h3>
-    <div class="skills-grid grid-margin">
-        <div class="skill-card">
-            <h3>⚡ Parallel Computation</h3>
-            <p class="card-description">
-                Exploring parallel architectures to perform window-based matching algorithms with minimal clock-cycle overhead.
-            </p>
-        </div>
+    <h3 class="section-subtitle">System Architecture</h3>
+    <p>
+        Nios V sets the input and output buffer addresses, starts the accelerator and
+        polls its status through Avalon-MM registers. The accelerator reads both images
+        directly from shared memory and writes the disparity map back, so the processor
+        does not need to move individual pixels.
+    </p>
+    <figure class="sad-figure grid-margin">
+        <a href="media/HW%20accelerator/system.png">
+            <img src="media/HW%20accelerator/system.png" width="1067" height="602"
+                 alt="Avalon-MM connections from Nios V to the SAD control registers and from both devices to shared frame memory">
+        </a>
+        <figcaption>The control interface and the image data path use separate Avalon-MM connections.</figcaption>
+    </figure>
 
-        <div class="skill-card">
-            <h3>🖥️ Embedded Co-Processing</h3>
-            <p class="card-description">
-                Integrating hardware blocks alongside soft-core processors to offload CPU-intensive vision operations.
-            </p>
-        </div>
+    <h3 class="section-subtitle">Accelerator Architecture</h3>
+    <p>
+        Row buffers keep recent pixels on the FPGA so adjacent windows can reuse them.
+        Each matching engine receives the same left-image column and a differently
+        delayed right-image column. A comparator tree selects the lowest SAD score
+        and outputs the corresponding disparity.
+    </p>
+    <figure class="sad-figure grid-margin">
+        <a href="media/HW%20accelerator/accelerator_archi.jpeg">
+            <img src="media/HW%20accelerator/accelerator_archi.jpeg" width="1098" height="531" loading="lazy"
+                 alt="Buffered stereo rows feed parallel SAD engines for offsets from 0 to 31 pixels and a minimum-cost selector">
+        </a>
+        <figcaption>In this 32-lane configuration, each engine tests one horizontal offset using an 11 &times; 11 pixel window.</figcaption>
+    </figure>
 
-        <div class="skill-card">
-            <h3>🧠 Memory Optimization</h3>
-            <p class="card-description">
-                Designing on-chip line buffer strategies to maximize local bandwidth and minimize external memory delays.
-            </p>
-        </div>
-
-        <div class="skill-card">
-            <h3>📊 Real-Time Depth Mapping</h3>
-            <p class="card-description">
-                Targeting low-latency disparity map generation for robotics, autonomous navigation, and edge devices.
-            </p>
-        </div>
-    </div> -->
+    <h3 class="section-subtitle">Benchmark Results</h3>
+    <p>
+        In a separate 64-disparity test, the DE2-115 processed 100 stereo pairs at
+        640 &times; 480 resolution. All 100 disparity maps returned over USB matched the
+        software reference. The benchmark separates input loading, FPGA processing
+        and result transfer so the cost of each stage is visible.
+    </p>
+    <figure class="sad-figure">
+        <a href="media/HW%20accelerator/Picture1.jpg">
+            <img src="media/HW%20accelerator/benchmark_results.jpg" width="1280" height="266"
+                 alt="Stereo image pair and disparity maps with median timings for Python, Nios V4, SAD1 FPGA and SAD2 FPGA">
+        </a>
+    </figure>
 </section>
 
 <footer>

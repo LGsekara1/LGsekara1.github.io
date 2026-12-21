@@ -1588,12 +1588,23 @@ nav a.active{
     max-width: 796px;
 }
 
+.sad-figure {
+    margin-top: 20px;
+}
+
+.project-overview .video-container {
+    width: 100%;
+}
+
 .rf-figure a,
-.rf-figure img {
+.rf-figure img,
+.sad-figure a,
+.sad-figure img {
     display: block;
 }
 
-.rf-figure img {
+.rf-figure img,
+.sad-figure img {
     width: 100%;
     height: auto;
     background: #fff;
@@ -1601,7 +1612,8 @@ nav a.active{
     border-radius: 8px;
 }
 
-.rf-figure figcaption {
+.rf-figure figcaption,
+.sad-figure figcaption {
     margin-top: 6px;
     color: #475569;
     font-size: 0.9rem;
