@@ -1,10 +1,11 @@
 ---
-import type { Project } from '../data/projects';
+import { categories, type Project } from '../data/projects';
 interface Props { project: Project }
 const { project } = Astro.props;
 const repos = Array.isArray(project.repo) ? project.repo.join(' ') : project.repo;
 ---
-<div class="project" data-github-repo={repos} data-graph-topic={project.graphTopic}>
+<div class="project" data-categories={project.categories.join(' ')} data-github-repo={repos} data-graph-topic={project.graphTopic}>
+    <div class="project-categories">{project.categories.map(key => categories[key]).join(' · ')}</div>
     <h3>{project.title}{project.phases && ' – Phase ' + project.phases.length}</h3>
     <span class={'project-badge badge-' + project.status.toLowerCase()}>{project.status}</span>
     <p>{project.description}</p>

@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SkillsGraph from '../components/SkillsGraph.astro';
-import { projects } from '../data/projects';
+import { categories, projects } from '../data/projects';
 import { publicRepositories } from '../data/github';
 
 const currentProjects = projects.filter(project => project.status === 'Ongoing');
@@ -69,9 +69,29 @@ const repositories = await publicRepositories();
 
 <h2>Featured Projects</h2>
 
+<div class="project-filters" role="group" aria-label="Filter projects by category" hidden>
+    {Object.entries({ all: 'All', ...categories }).map(([key, label]) => (
+        <button type="button" value={key} aria-pressed={key === 'all'}>{label}</button>
+    ))}
+</div>
+
 <div class="projects">
     {projects.map(project => <ProjectCard project={project} />)}
 </div>
+<script>
+    const filters = document.querySelector<HTMLElement>('.project-filters')!;
+    const buttons = filters.querySelectorAll('button');
+    const cards = document.querySelectorAll<HTMLElement>('#projects [data-categories]');
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+            cards.forEach(card => {
+                card.hidden = button.value !== 'all' && !card.dataset.categories!.split(' ').includes(button.value);
+            });
+        });
+    });
+    filters.hidden = false;
+</script>
 </section>
 
 <section id="experience">

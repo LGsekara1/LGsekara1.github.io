@@ -4,7 +4,7 @@ import ProjectFigure from '../components/ProjectFigure.astro';
 import RepositoryLink from '../components/RepositoryLink.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
 ---
-<ProjectLayout title="Yaskawa GP7 Simulated Manipulation" heading="Yaskawa GP7 Simulated Manipulation">
+<ProjectLayout members={['LGsekara1', 'angstrom10']} title="Yaskawa GP7 Simulated Manipulation" heading="Yaskawa GP7 Simulated Manipulation">
     <div class="about-content project-overview">
         <div class="about-text">
             <p>
@@ -13,9 +13,9 @@ import VideoEmbed from '../components/VideoEmbed.astro';
                 The cube can start at different points within the arm’s reach.
             </p>
             <p>
-                A damped least-squares inverse kinematics solver converts each target
-                gripper pose into six joint angles. Synchronized S-curve trajectories
-                bring all six joints to each waypoint together.
+                The controller plans the initial reach in joint space. Once the
+                gripper is above the cube, it follows a Cartesian path that keeps
+                the cube upright throughout the transfer.
             </p>
             <div class="project-action-buttons">
                 <RepositoryLink href="https://github.com/LGsekara1/YASCAWA_GP7_sim" caption="Repo" label="GP7 simulation on GitHub" />
@@ -31,7 +31,10 @@ import VideoEmbed from '../components/VideoEmbed.astro';
         <p>
             Each link has its own coordinate frame. Following the frames from the
             base to the gripper shows how each joint rotation changes the tool’s
-            position and orientation.
+            position and orientation. The kinematics model applies a fixed rotation
+            to align its Denavit–Hartenberg wrist frame with the SolidWorks Link6
+            frame. This lets us compare the calculated wrist pose directly with
+            the transform displayed in RViz.
         </p>
         <ProjectFigure src="media/gp7/rviz_frames.png" width={711} height={570}
             alt="RViz view of the GP7 arm with coordinate axes overlaid on its links">
@@ -43,11 +46,54 @@ import VideoEmbed from '../components/VideoEmbed.astro';
     <p>
         The operator can set the cube’s starting coordinates or choose a random
         reachable position, run the sequence and reset the scene. The dashboard
-        uses the joint angles reported by Gazebo to reconstruct the gripper path
-        through forward kinematics.
+        reads all six angles from Gazebo’s <code>/joint_states</code> topic and
+        estimates joint speeds from successive readings. Forward kinematics
+        converts the angles into a top view of the gripper path, overlaid on
+        the two boxes and the arm’s 0.927 m reach circle.
     </p>
     <ProjectFigure src="media/gp7/dashboard.png" width={1308} height={846}
         alt="GP7 dashboard with simulation controls, joint plots and a top view of the gripper path">
         The joint plots show how the six axes move together. The top view and height trace show where the cube is lifted and lowered.
     </ProjectFigure>
+
+    <div class="grid-margin">
+        <h3 class="section-subtitle">Inverse Kinematics with Damped Least Squares</h3>
+        <p>
+            To pick up the cube, the gripper has to reach its centre with the fingers
+            pointing down. The inverse kinematics (IK) solver starts with an estimate
+            of the six joint angles and uses forward kinematics to calculate the
+            resulting pose. The difference from the target gives three position
+            errors and three rotation errors.
+        </p>
+        <p>
+            The 6 × 6 geometric Jacobian relates small changes in joint angles to
+            motion at the wrist. Near a singularity, even a small correction at the
+            wrist can require a large joint rotation. Damped least squares limits
+            this effect by penalising large joint updates.
+        </p>
+        <p>
+            At each iteration, the solver clips the proposed angles to the GP7’s
+            joint limits and checks the new pose. If the error decreases, it accepts
+            the step and reduces damping. Otherwise, it increases damping and tries
+            a smaller correction.
+        </p>
+    </div>
+
+    <h3 class="section-subtitle">Trajectory Planning</h3>
+    <p>
+        <strong>Joint space from home to above the cube.</strong>
+        The controller solves IK for a clearance pose directly above the cube.
+        Synchronized S-curve profiles give the moving joints a common duration
+        for each move, with smooth acceleration and deceleration. As the arm
+        slows near the top of the lift, the base starts turning towards the cube.
+        Overlapping these motions avoids a stop between lifting and turning.
+    </p>
+    <p>
+        <strong>Cartesian motion for pickup, transfer and release.</strong>
+        The gripper descends vertically to grasp the cube. The planner then
+        rounds the transition from the vertical lift into the transfer towards
+        the platform. At each sample, the solver uses the previous joint angles
+        as its starting point and keeps the gripper pointing down. After release,
+        the empty gripper retreats straight up.
+    </p>
 </ProjectLayout>

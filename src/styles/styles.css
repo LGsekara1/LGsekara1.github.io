@@ -536,6 +536,40 @@ Education
  Projects
 ================================ */
 
+.project-filters:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.project-filters button {
+    background: white;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 24px;
+    padding: 9px 18px;
+    min-height: 44px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.project-filters button:hover { border-color: #2563eb; }
+.project-filters button[aria-pressed="true"] {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.project-categories {
+    padding-right: 95px;
+    margin-bottom: 12px;
+    color: #475569;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
 .projects{
 
     display:grid;
@@ -1562,11 +1596,9 @@ nav a.active{
     margin-bottom: 10px;
 }
 
-/* Prevent heading text from overlapping top-right badge */
 .project h3 {
     color: #2563eb;
     margin-bottom: 15px;
-    padding-right: 95px; /* Reserves space for the badge on the right */
 }
 
 .project-badge {

@@ -1,4 +1,12 @@
+export const categories = {
+    robotics: 'Robotics',
+    digital: 'FPGA & digital',
+    rf: 'RF',
+    embedded: 'Embedded',
+};
+
 export interface Project {
+    categories: (keyof typeof categories)[];
     slug: string;
     repo: string | string[];
     graphTopic?: string;
@@ -14,6 +22,7 @@ export interface Project {
 export const projects: Project[] = [
     {
         slug: "hw-accelerator-project",
+        categories: ['digital'],
         repo: "LGsekara1/HW_Accelerator",
         title: "Custom hardware accelerator for stereo block matching",
         status: "Completed",
@@ -22,6 +31,7 @@ export const projects: Project[] = [
     },
     {
         slug: "grip-project",
+        categories: ['robotics', 'embedded'],
         repo: "LGsekara1/Glove_Rejection_and_Inspection_Process_-GRIP-",
         title: "Industrial Glove Inspection Robot (GRIP)",
         status: "Ongoing",
@@ -37,6 +47,7 @@ export const projects: Project[] = [
     },
     {
         slug: "firework-project",
+        categories: ['embedded'],
         repo: "LGsekara1/EDP_Firework_Control_Panel",
         title: "Remote Firework Control System",
         status: "Completed",
@@ -45,6 +56,7 @@ export const projects: Project[] = [
     },
     {
         slug: "rf-power-detector",
+        categories: ['rf'],
         repo: "LGsekara1/Multi-channel-RF-level-detector",
         title: "RF Power Detector",
         status: "Completed",
@@ -53,6 +65,7 @@ export const projects: Project[] = [
     },
     {
         slug: "robotnik-project",
+        categories: ['robotics'],
         repo: "LGsekara1/Robotnik",
         title: "Robotnik - Multipurpose Robot",
         status: "Completed",
@@ -61,6 +74,7 @@ export const projects: Project[] = [
     },
     {
         slug: "am-transceiver-project",
+        categories: ['rf'],
         repo: "LGsekara1/27MHz-Transmitter-Receiver",
         title: "27 MHz - Transmiter and Receiver",
         status: "Completed",
@@ -69,6 +83,7 @@ export const projects: Project[] = [
     },
     {
         slug: "gp7-project",
+        categories: ['robotics'],
         repo: "LGsekara1/YASCAWA_GP7_sim",
         graphTopic: "robotics",
         title: "Yaskawa GP7 Simulated Manipulation",
@@ -78,6 +93,7 @@ export const projects: Project[] = [
     },
     {
         slug: "ecg-monitor",
+        categories: ['embedded'],
         repo: "LGsekara1/ECG_Monitor",
         graphTopic: "pcb",
         title: "ECG Monitor",
@@ -88,6 +104,7 @@ export const projects: Project[] = [
     },
     {
         slug: "digital-arithmetic",
+        categories: ['digital'],
         repo: ["LGsekara1/Integer_divider", "LGsekara1/Integer_Multiplier", "LGsekara1/Matrix_Multiplier"],
         graphTopic: "hardware",
         title: "Configurable Digital Arithmetic Circuits",
