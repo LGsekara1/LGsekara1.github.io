@@ -2,10 +2,19 @@
 import RepositoryLink from '../components/RepositoryLink.astro';
 import ProjectLayout from '../layouts/ProjectLayout.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
+import MechanismViewer from '../components/MechanismViewer.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
+
+const gallery = [
+    ['box_arm.jpeg', 'Box picking arm'],
+    ['Mechanical_parts.jpeg', 'Mechanical parts'],
+    ['power.png', 'Power distribution'],
+    ['TOF.jpeg', 'Robotnik prototype'],
+];
 ---
 <ProjectLayout members={['LGsekara1', 'Chippy1520', 'Gimadikaram', 'angstrom10', 'YohanBandara']} title="Robotnik - Multipurpose Robot" heading="Robotnik - Multipurpose Competition Robot">
 
-    <!-- Overview & Auto Carousel -->
+    <!-- Overview -->
     <div class="about-content project-overview">
         <div class="about-text">
             <p>
@@ -16,17 +25,9 @@ import VideoEmbed from '../components/VideoEmbed.astro';
             </div>
         </div>
 
-        <!-- Carousel wrapped inside about-image container for exact layout alignment -->
         <div class="about-image">
-            <div class="carousel-container">
-                <div class="carousel-slide" id="carouselSlide">
-                    <img src="media/robotnik/box_arm.jpeg" alt="Box picking arm">
-                    <img src="media/robotnik/Mechanical_parts.jpeg" alt="Mechanical parts">
-                    <img src="media/robotnik/power.png" alt="power distribution">
-                    <img src="media/robotnik/TOF.jpeg" alt="Robot">
-                </div>
-                <div class="carousel-dots" id="carouselDots"></div>
-            </div>
+            <MechanismViewer src="media/robotnik/arena.glb" poster="media/robotnik/TOF.jpeg"
+                label="Robotnik following a line and curved wall, climbing a ramp, picking up a box and shooting a ball" />
         </div>
     </div>
 
@@ -71,6 +72,8 @@ import VideoEmbed from '../components/VideoEmbed.astro';
             </p>
         </div>
     </div>
+
+    <ProjectGallery folder="robotnik" gallery={gallery} />
 
     <!-- Embedded Video Demo -->
     <h3 class="section-subtitle">Demonstrations & Testing</h3>

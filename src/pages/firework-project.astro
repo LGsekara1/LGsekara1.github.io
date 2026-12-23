@@ -2,10 +2,19 @@
 import RepositoryLink from '../components/RepositoryLink.astro';
 import ProjectLayout from '../layouts/ProjectLayout.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
+
+const animation = 'media/Firework detonator/firework-iot-v6.html';
+const gallery = [
+    ['Controller_PCB.png', 'Controller PCB'],
+    ['Controlller_exploded_view.png', 'Controller exploded view'],
+    ['Igniter_Top_view.png', 'Igniter top view'],
+    ['System_archi.png', 'System architecture'],
+];
 ---
 <ProjectLayout members={['LGsekara1', 'angstrom10', 'HirunaK', 'hivirup']} title="Remote Firework Control System" heading="Remote Firework Control System">
 
-    <!-- Overview & Auto Carousel -->
+    <!-- Overview -->
     <div class="about-content project-overview">
         <div class="about-text">
             <p>
@@ -13,21 +22,14 @@ import VideoEmbed from '../components/VideoEmbed.astro';
             </p>
             <div class="project-action-buttons">
                 <RepositoryLink href="https://github.com/LGsekara1/EDP_Firework_Control_Panel.git" />
-</div>
+            </div>
         </div>
 
-        <!-- Carousel wrapped inside about-image container for exact original layout alignment -->
-        <div class="about-image">
-            <div class="carousel-container">
-                <div class="carousel-slide" id="carouselSlide">
-                    <img src="media/Firework detonator/Controller_PCB.png" alt="Controller PCB">
-                    <img src="media/Firework detonator/Controlller_exploded_view.png" alt="3d view">
-                    <img src="media/Firework detonator/Igniter_Top_view.png" alt="Igniter">
-                    <img src="media/Firework detonator/System_archi.png" alt="System architecture">
-
-                </div>
-                <div class="carousel-dots" id="carouselDots"></div>
+        <div class="about-image animation">
+            <div class="animation-frame">
+                <iframe src={animation} title="Firework control system animation" width="920" height="750" sandbox="allow-scripts"></iframe>
             </div>
+            <a href={animation} target="_blank" rel="noopener">Open full-size animation ↗</a>
         </div>
     </div>
 
@@ -73,6 +75,8 @@ import VideoEmbed from '../components/VideoEmbed.astro';
         </div>
     </div>
 
+    <ProjectGallery folder="Firework detonator" gallery={gallery} />
+
    <!-- Embedded Video Demos -->
 <h3 class="section-subtitle">Demonstrations & Testing</h3>
 <div class="projects video-grid">
@@ -91,3 +95,30 @@ import VideoEmbed from '../components/VideoEmbed.astro';
 
 </div>
 </ProjectLayout>
+
+<script>
+    // Scale the entire frame so the animation keeps its original canvas coordinates.
+    const frame = document.querySelector<HTMLIFrameElement>('.animation-frame iframe')!;
+    new ResizeObserver(([entry]) => {
+        frame.style.transform = `scale(${entry.contentRect.width / Number(frame.width)})`;
+    }).observe(frame.parentElement!);
+</script>
+
+<style>
+    .animation { flex-direction: column; align-items: center; gap: 0.75rem; }
+    .animation-frame {
+        width: 100%;
+        aspect-ratio: 920 / 750;
+        position: relative;
+        overflow: hidden;
+        border-radius: 14px;
+        background: #07101f;
+    }
+    iframe {
+        position: absolute;
+        inset: 0;
+        border: 0;
+        transform-origin: top left;
+    }
+    .animation a { color: #1d4ed8; font-size: 0.9rem; font-weight: 600; }
+</style>

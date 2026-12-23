@@ -1,0 +1,102 @@
+---
+interface Props {
+    folder: string;
+    gallery: string[][];
+}
+const { folder, gallery } = Astro.props;
+---
+<div class="gallery grid-margin" role="region" aria-labelledby="gallery-title" aria-roledescription="carousel">
+    <div class="gallery-heading">
+        <h3 class="section-subtitle" id="gallery-title">Project Gallery</h3>
+        <button type="button" aria-label="Previous image" aria-controls="project-images" hidden>←</button>
+        <button type="button" aria-label="Next image" aria-controls="project-images" hidden>→</button>
+    </div>
+    <div id="project-images">
+        {gallery.map(([file, caption]) => (
+            <a href={`media/${folder}/${file}`}>
+                <img src={`media/${folder}/${file}`} alt="" loading="lazy" />
+                {caption}
+            </a>
+        ))}
+    </div>
+</div>
+
+<script>
+    const track = document.getElementById('project-images')!;
+    const [previous, next] = document.querySelectorAll<HTMLButtonElement>('[aria-controls="project-images"]');
+    const [first, second] = track.querySelectorAll('a');
+
+    function updateButtons() {
+        previous.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    }
+
+    previous.hidden = next.hidden = false;
+    previous.onclick = () => track.scrollBy({ left: first.offsetLeft - second.offsetLeft });
+    next.onclick = () => track.scrollBy({ left: second.offsetLeft - first.offsetLeft });
+    track.addEventListener('scroll', updateButtons);
+    new ResizeObserver(updateButtons).observe(track);
+</script>
+
+<style>
+    .gallery-heading {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .gallery-heading h3 { margin: 0 auto 0 0; }
+    .gallery-heading button {
+        flex: 0 0 44px;
+        height: 44px;
+        border: 1px solid #dbe3ee;
+        border-radius: 50%;
+        background: white;
+        color: #1d4ed8;
+        font-size: 1.4rem;
+        cursor: pointer;
+    }
+    .gallery-heading button:hover:enabled { background: #eff6ff; }
+    .gallery-heading button:disabled { color: #94a3b8; cursor: default; }
+    #project-images {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: calc((100% - 2rem) / 3);
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 transparent;
+        padding-bottom: 0.75rem;
+    }
+    #project-images a {
+        scroll-snap-align: start;
+        overflow: hidden;
+        border-radius: 14px;
+        border: 1px solid #dbe3ee;
+        padding-bottom: 0.75rem;
+        text-align: center;
+        color: #0f172a;
+        font-weight: 600;
+        text-decoration: none;
+    }
+    #project-images a:is(:hover, :focus-visible) { border-color: #2563eb; color: #1d4ed8; outline-offset: -3px; }
+    #project-images img {
+        display: block;
+        width: 100%;
+        height: clamp(240px, 25vw, 320px);
+        object-fit: contain;
+        background: #f8fafc;
+        margin-bottom: 0.75rem;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        #project-images { scroll-behavior: smooth; }
+    }
+    @media (max-width: 900px) {
+        #project-images { grid-auto-columns: calc((100% - 1rem) / 2); }
+    }
+    @media (max-width: 600px) {
+        #project-images { grid-auto-columns: 100%; }
+        .gallery-heading h3 { font-size: 1.35rem; }
+    }
+</style>
