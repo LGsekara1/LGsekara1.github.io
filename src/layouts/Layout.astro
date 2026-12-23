@@ -2,9 +2,17 @@
 import '../styles/styles.css';
 interface Props {
     title: string;
+    description: string;
+    path: string;
     home?: boolean;
 }
-const { title, home = false } = Astro.props;
+const { title, description, path, home = false } = Astro.props;
+const canonical = new URL(path, Astro.site);
+const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim();
+const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) {
+    throw new Error('PUBLIC_GA_MEASUREMENT_ID must be a GA4 web stream ID starting with G-');
+}
 const links = home
     ? ['Projects', 'About', 'Education', 'Skills', 'Experience', 'Contact']
     : ['About', 'Education', 'Projects', 'Skills', 'Experience', 'Contact'];
@@ -15,20 +23,35 @@ const links = home
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title}</title>
+    <meta name="description" content={description}>
+    <link rel="canonical" href={canonical}>
+    <link rel="sitemap" href="/sitemap-index.xml">
+    {home && verification && <meta name="google-site-verification" content={verification} />}
+    {import.meta.env.PROD && measurementId && (
+        <>
+            <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+            <script is:inline data-measurement-id={measurementId}>
+                window.dataLayer = window.dataLayer || [];
+                function gtag() { dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', document.currentScript.dataset.measurementId);
+            </script>
+        </>
+    )}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <slot name="head" />
 </head>
 <body class:list={[home && 'home-page']}>
     <header class:list={[home && 'home-header']}>
-        {!home && <div class="logo"><a href="index.html" class="logo-link">LG</a></div>}
+        {!home && <div class="logo"><a href="/" class="logo-link">LG</a></div>}
         <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="siteNav" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
         {home && <a href="#home" class="logo logo-link" aria-label="Home">LG</a>}
         <nav id="siteNav" aria-label="Main navigation">
             {links.map(label => (
-                <a href={(home ? '' : 'index.html') + '#' + label.toLowerCase()}
+                <a href={(home ? '' : '/') + '#' + label.toLowerCase()}
                    class:list={[!home && label === 'Projects' && 'active']}>{label}</a>
             ))}
         </nav>

@@ -30,7 +30,7 @@ section{
 
 }
 
-h2{
+.project-detail-section > h1, h2{
 
     font-size:2.4rem;
     margin-bottom:40px;
@@ -39,7 +39,7 @@ h2{
 
 }
 
-h2::after{
+.project-detail-section > h1::after, h2::after{
 
     content:"";
     width:70px;
@@ -908,7 +908,7 @@ nav a.active{
 
     }
 
-    h2{
+    .project-detail-section > h1, h2{
 
         font-size:1.9rem;
 

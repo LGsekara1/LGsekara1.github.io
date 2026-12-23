@@ -1,5 +1,6 @@
 ---
 import Layout from './Layout.astro';
+import { projects } from '../data/projects';
 const names = {
     LGsekara1: 'Lakindu Gunasekara',
     angstrom10: 'Sithum Peiris',
@@ -13,14 +14,17 @@ const names = {
 };
 interface Props { title: string; heading: string; members?: (keyof typeof names)[] }
 const { title, heading, members } = Astro.props;
+const slug = Astro.url.pathname.slice(1).replace(/(?:\.html|\/)$/, '');
+const project = projects.find(item => item.slug === slug);
+if (!project) throw new Error(`Missing project metadata for ${slug}`);
 ---
-<Layout title={title + ' | Lakindu Gunasekara'}>
+<Layout title={title + ' | Lakindu Gunasekara'} description={project.description} path={`/${project.slug}.html`}>
     <slot name="head" slot="head" />
     <section class="project-detail-section">
         <p class="breadcrumb-container">
-            <a href="index.html#projects" class="breadcrumb-link">← Back to Projects</a>
+            <a href="/#projects" class="breadcrumb-link">← Back to Projects</a>
         </p>
-        <h2>{heading}</h2>
+        <h1>{heading}</h1>
         <slot />
         {members && (
             <div class="members">

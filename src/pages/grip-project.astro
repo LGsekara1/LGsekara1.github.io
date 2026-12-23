@@ -15,13 +15,16 @@ const gallery = [
     ['onsite.jpeg', 'On-site deployment'],
 ];
 ---
-<ProjectLayout members={['LGsekara1', 'angstrom10', 'HirunaK', 'Chippy1520', 'abdul-rahman-bme']} title="Industrial Glove Inspection Robot (GRIP)" heading="Glove Rejection and Inspection Process (GRIP)">
+<ProjectLayout members={['LGsekara1', 'angstrom10', 'HirunaK', 'Chippy1520', 'abdul-rahman-bme']} title="GRIP Five-Bar SCARA Glove Inspection Robot" heading="Glove Rejection and Inspection Process (GRIP)">
 
     <!-- Overview -->
     <div class="about-content project-overview">
         <div class="about-text">
             <p>
-                GRIP is an automated industrial inspection and pick-and-place robotic platform built around a high-speed five-bar parallel SCARA manipulator. Designed for high-throughput production lines, the system combines machine vision, high-speed conveyor timing, multi-axis motion control, and pneumatic end-effector manipulation to inspect, categorize, and reject defective industrial gloves in real time.
+                GRIP uses machine vision to identify defective gloves on a moving conveyor. A five-bar parallel SCARA robot tracks each rejected glove and lifts it off the line with a pneumatic gripper.
+            </p>
+            <p>
+                I led the team, designed the STM32H7 controller and encoder boards, and helped commission the prototype on the production line.
             </p>
             <div class="project-action-buttons">
                 <RepositoryLink href="https://github.com/LGsekara1/Glove_Rejection_and_Inspection_Process_-GRIP-.git" />

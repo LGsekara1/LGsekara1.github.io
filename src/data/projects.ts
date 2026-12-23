@@ -26,7 +26,7 @@ export const projects: Project[] = [
         repo: "LGsekara1/HW_Accelerator",
         title: "Custom hardware accelerator for stereo block matching",
         status: "Completed",
-        description: "A Nios V soft-core processor controls an FPGA accelerator that matches stereo images to estimate depth.",
+        description: "A Nios V processor controls an FPGA stereo matching accelerator. All 100 disparity maps in a 640 × 480 benchmark matched the software reference.",
         image: "media/HW accelerator/cover.jpg"
     },
     {
@@ -35,7 +35,7 @@ export const projects: Project[] = [
         repo: "LGsekara1/Glove_Rejection_and_Inspection_Process_-GRIP-",
         title: "Industrial Glove Inspection Robot (GRIP)",
         status: "Ongoing",
-        description: "GRIP combines computer vision and robotic actuation to inspect gloves and remove defective ones from the production line.",
+        description: "GRIP uses computer vision and a five-bar SCARA robot to sort gloves. I designed the STM32H7 controller PCB and helped deploy the prototype.",
         image: "media/GRIP.jpeg",
         currentWork: "Phase 4 is underway. We’re developing the minimum viable product (MVP) after deploying the prototype.",
         phases: [
@@ -51,7 +51,7 @@ export const projects: Project[] = [
         repo: "LGsekara1/EDP_Firework_Control_Panel",
         title: "Remote Firework Control System",
         status: "Completed",
-        description: "Distributed ESP32 ignition system using ESP-NOW with custom PCB and wireless synchronization via mobile-app commands.",
+        description: "A mobile app coordinates a network of ESP32 firework controllers. I led the team and helped implement and test the ESP-NOW protocol.",
         image: "media/Detonators.jpeg"
     },
     {
@@ -60,7 +60,7 @@ export const projects: Project[] = [
         repo: "LGsekara1/Multi-channel-RF-level-detector",
         title: "RF Power Detector",
         status: "Completed",
-        description: "Dual-band RF detector operating at 433MHz and 915MHz with impedance matching and RF PCB layout.",
+        description: "A portable RF power detector displays signal strength at 433 MHz and 915 MHz. I led the team and routed the four-layer RF PCB.",
         image: "media/RF_power.jpeg"
     },
     {
@@ -69,16 +69,16 @@ export const projects: Project[] = [
         repo: "LGsekara1/Robotnik",
         title: "Robotnik - Multipurpose Robot",
         status: "Completed",
-        description: "A robot designed for a competition that can follow lines and walls, pick and shoot balls and climb ramps.",
+        description: "Robotnik follows lines and curved walls, climbs ramps, picks up boxes and shoots balls. I designed its power distribution and integrated the sensors.",
         image: "media/Robotnik.jpeg"
     },
     {
         slug: "am-transceiver-project",
         categories: ['rf'],
         repo: "LGsekara1/27MHz-Transmitter-Receiver",
-        title: "27 MHz - Transmiter and Receiver",
+        title: "27 MHz AM Transmitter and Receiver",
         status: "Completed",
-        description: "A transmitter and receiver that uses AM at 27MHz using classic analog electronics.",
+        description: "A discrete 27 MHz AM radio link transmits voice signals. I designed the receiver, from the tuned LC input to the audio filter.",
         image: "media/27MHz_TX_RX.png"
     },
     {

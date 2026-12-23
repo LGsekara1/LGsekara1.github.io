@@ -15,12 +15,18 @@ const { src, poster, label } = Astro.props;
 </mechanism-viewer>
 
 <script>
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-
     class MechanismViewer extends HTMLElement {
-        async connectedCallback() {
+        connectedCallback() {
+            const nearby = new IntersectionObserver(([entry]) => {
+                if (!entry.isIntersecting) return;
+                nearby.disconnect();
+                void this.loadViewer();
+            }, { rootMargin: '200px' });
+            nearby.observe(this);
+            this.cleanup = () => nearby.disconnect();
+        }
+
+        private async loadViewer() {
             const canvas = this.querySelector('canvas')!;
             const poster = this.querySelector('img')!;
             const toolbar = this.querySelector<HTMLElement>('.toolbar')!;
@@ -29,6 +35,11 @@ const { src, poster, label } = Astro.props;
             const context = canvas.getContext('webgl2', { antialias: true, alpha: true });
             if (!context) return;
 
+            const [THREE, { OrbitControls }, { GLTFLoader }] = await Promise.all([
+                import('three'),
+                import('three/addons/controls/OrbitControls.js'),
+                import('three/addons/loaders/GLTFLoader.js'),
+            ]);
             const model = await new GLTFLoader().loadAsync(this.dataset.src!).catch(() => null);
             if (!model || !this.isConnected) return;
 

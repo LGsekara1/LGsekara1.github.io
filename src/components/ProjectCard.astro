@@ -9,6 +9,6 @@ const repos = Array.isArray(project.repo) ? project.repo.join(' ') : project.rep
     <h3>{project.title}{project.phases && ' – Phase ' + project.phases.length}</h3>
     <span class={'project-badge badge-' + project.status.toLowerCase()}>{project.status}</span>
     <p>{project.description}</p>
-    <img src={project.image} alt={project.title} class:list={[project.fitImage && 'fit-image']}>
+    <img src={project.image} alt={project.title} loading="lazy" class:list={[project.fitImage && 'fit-image']}>
     <a href={project.slug + '.html'} class="button project-btn">View Project Details →</a>
 </div>
