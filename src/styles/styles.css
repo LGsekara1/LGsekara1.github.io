@@ -191,6 +191,7 @@ nav a:hover{
 }
 
 .home-header nav {
+    flex-grow: 1;
     flex-direction: column;
     gap: 4px;
 }
@@ -205,6 +206,25 @@ nav a:hover{
 .home-header nav a.active {
     color: #1d4ed8;
     background: #eaf1ff;
+}
+
+.home-header nav .nav-chat {
+    margin-top: auto;
+    border-top: 1px solid #dbe3ef;
+    border-radius: 0;
+    padding-top: 16px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.nav-chat strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: #1d4ed8;
+    font-size: 1rem;
+    font-weight: 600;
 }
 
 /* ==============================
